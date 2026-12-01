@@ -9,6 +9,7 @@
 3. 흔한 실수
 4. 주제별 테스트 모양
 5. 브라우저가 필요한 테스트
+6. CSS를 처음 가르칠 때
 
 ---
 
@@ -105,7 +106,27 @@ test('title_is_bigger', 'Tên quán to hơn chữ thường', () => {
 });
 ```
 
-값 하나를 못 박을 이유가 없으면 범위나 비교로 본다.
+값 하나를 못 박을 이유가 없으면 범위나 비교로 본다. 색을 학생이 고르면 "기본값이 아니다"를 본다. 기본값은 글자색 검정, 배경색 투명이다(`tests.md` 2절).
+
+```js
+test('name_has_color', 'Tên quán có màu chữ, không phải màu đen', () => {
+  expect(css('h1', 'color')).not.toBeColor('black');
+});
+
+test('name_has_background', 'Tên quán có màu nền', () => {
+  expect(css('h1', 'background-color')).not.toBeColor('transparent');
+});
+```
+
+CSS를 `style` 요소 밖에 쓰면 브라우저는 그 글을 페이지 내용으로 보여 준다. 이 실수는 색 테스트도 함께 실패시키므로, 이걸 보는 테스트를 CSS 테스트들 앞에 둔다(`tests.md` 3절). 시작 파일에서도 통과하는 지키는 테스트다.
+
+```js
+test('css_not_on_page', 'Mã CSS không hiện ra trên trang', () => {
+  const body = $('body').cloneNode(true);
+  body.querySelectorAll('style, script').forEach((el) => el.remove()); // body 안의 style은 브라우저가 적용한다
+  expect(body.textContent.includes('{')).toBe(false);
+});
+```
 
 ### 4.4 레이아웃은 위치로
 
@@ -162,3 +183,24 @@ test('logs_menu', 'In tên các món ra Console', () => {
 `scripts/run_tests.js --browser`는 headless Chrome이나 Edge에서 돌리므로 이런 테스트도 그대로 확인한다. CSS나 레이아웃을 다루는 레슨은 이 모드로 검사한다. 판단만으로는 캐스케이드, `;`를 빠뜨렸을 때 함께 무시되는 범위, 파서가 틀린 마크업을 고치는 방식을 확신할 수 없다.
 
 `--browser` 없이(jsdom) 돌리면 이런 테스트는 SKIP된다. 테스트를 돌리는 중에 `css()`나 `rect()`를 부르면 SKIP으로 바뀌므로, 테스트 밖에서 정의한 도우미 함수가 불러도 잡힌다. 그림 로딩(`complete`, `naturalWidth`)은 흉내 낸다. `src`가 `files`에 있는 그림을 가리키면 불러온 것으로, 아니면 못 불러온 것으로 본다. SKIP이 남으면 보고에 적고, 통과했다고 쓰지 않는다.
+
+## 6. CSS를 처음 가르칠 때
+
+**어디에 쓰는가.** 첫 CSS는 `head`의 `<style>` 요소에 쓰게 한다.
+
+- 파일이 하나라서 경로 실수가 없고, 앞에서 배운 `head`를 다시 쓴다.
+- 외부 CSS 파일(`<link rel="stylesheet">`)은 여러 페이지가 같은 스타일을 나눠 써야 할 때 가르친다. 그때 `link`의 학생 언어 표현은 `a` 요소의 "liên kết"(링크)과 겹치지 않게 정한다(`language-vi.md` 2절).
+- `style` 속성(`<h1 style="…">`)은 가르치지 않거나 한참 뒤로 미룬다. 규칙과 선택자를 배우기 전에 보면 학생이 모든 스타일을 그렇게 쓴다.
+
+**개념 나누기.** CSS 입문에서 `introduces`로 셀 것과 일반 용어로 둘 것:
+
+| 개념(`introduces`) | 묶이는 일반 용어 | 이유 |
+|---|---|---|
+| CSS rule | selector, property, value, `{ }`, `:`, `;` | 규칙의 부분은 따로 떼어 설명할 수 없다. 한 개념으로 가르치고 부분의 이름은 용어집에 일반 용어로 싣는다 |
+| style element | | 학생이 직접 쓰는 자리는, 내용을 담는 그릇이라도 개념으로 센다. `script` 요소도 같다 |
+| 첫 property 두세 개(text color, background color) | | 결과가 화면에 바로 보이는 것부터. 이론 하나에 property 하나 |
+
+- 선택자는 요소 이름(`h1`, `body`)만 쓴다. `class`와 `id`는 같은 요소 여러 개를 서로 다르게 꾸밀 필요가 생기는 레슨에서 가르친다.
+- 색은 영어 이름만 쓴다. 16진수(`#…`)와 `rgb()`는 이름으로 못 쓰는 색이 필요할 때 가르친다.
+- 틀려 보기 후보: `style` 없이 쓰기(CSS가 글로 보인다), 색 이름을 학생 언어로 쓰기(무시된다), `;` 빠뜨리기(다음 줄까지 무시된다). 모두 에러 없이 조용히 실패한다는 점이 CSS 입문의 핵심이다(2절).
+- 어떻게 정했는지는 강사 노트의 "다음 작성자에게" 절에 적어, 다음 레슨이 같은 선을 지키게 한다.
