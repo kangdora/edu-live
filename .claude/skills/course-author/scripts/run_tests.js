@@ -73,19 +73,24 @@ function readFiles(dir, names) {
 // Must stay self-contained: browser mode ships this function's source into the page.
 // styleGate, when given, is called before css()/rect() touch the style engine (jsdom uses it to skip).
 function makeApi(win, doc, logs, styleGate) {
-  const COLORS = { black: [0, 0, 0], white: [255, 255, 255], red: [255, 0, 0], green: [0, 128, 0], blue: [0, 0, 255],
-    brown: [165, 42, 42], gray: [128, 128, 128], grey: [128, 128, 128], orange: [255, 165, 0], yellow: [255, 255, 0],
-    purple: [128, 0, 128], pink: [255, 192, 203] };
-  const toRgb = (c) => {
+  const COLORS = { transparent: [0, 0, 0, 0], black: [0, 0, 0, 1], white: [255, 255, 255, 1], red: [255, 0, 0, 1],
+    green: [0, 128, 0, 1], blue: [0, 0, 255, 1], brown: [165, 42, 42, 1], gray: [128, 128, 128, 1], grey: [128, 128, 128, 1],
+    orange: [255, 165, 0, 1], yellow: [255, 255, 0, 1], purple: [128, 0, 128, 1], pink: [255, 192, 203, 1] };
+  // A color as [r, g, b, a], or null when it is missing or not a color.
+  const toRgba = (c) => {
     if (c == null) return null;
     c = String(c).trim().toLowerCase();
     if (COLORS[c]) return COLORS[c];
     let m = c.match(/^#([0-9a-f]{3})$/);
-    if (m) return m[1].split('').map((h) => parseInt(h + h, 16));
+    if (m) return m[1].split('').map((h) => parseInt(h + h, 16)).concat(1);
     m = c.match(/^#([0-9a-f]{6})$/);
-    if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+    if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).concat(1);
     m = c.match(/^rgba?\(([^)]+)\)$/);
-    if (m) return m[1].split(',').slice(0, 3).map((x) => Math.round(parseFloat(x)));
+    if (m) {
+      const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+      if (p.length < 3 || p.some(isNaN)) return null;
+      return [Math.round(p[0]), Math.round(p[1]), Math.round(p[2]), p.length > 3 ? Math.round(p[3] * 1000) / 1000 : 1];
+    }
     return null;
   };
   const queue = [];
@@ -105,7 +110,14 @@ function makeApi(win, doc, logs, styleGate) {
           toBeGreaterThan: (v) => check(actual > v, `${actual} > ${v}`),
           toBeLessThan: (v) => check(actual < v, `${actual} < ${v}`),
           toHaveLength: (n) => check(actual != null && actual.length === n, `length ${n}`),
-          toBeColor: (c) => { const a = toRgb(actual), b = toRgb(c); check(a && b && a.join() === b.join(), `color ${c}`); },
+          // A missing value (no element, not a color) fails with and without .not.
+          toBeColor: (c) => {
+            const a = toRgba(actual);
+            const b = toRgba(c);
+            if (!b) throw new Error(`toBeColor: unknown expected color ${JSON.stringify(c)}`);
+            if (!a) throw new Error(`toBeColor: no color (actual ${JSON.stringify(actual)})`);
+            check(a.join() === b.join(), `color ${c} (actual ${actual})`);
+          },
         };
       };
       return Object.assign(make(false), { not: make(true) });

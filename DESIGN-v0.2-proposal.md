@@ -339,7 +339,7 @@ JetBrains Academy의 Rust 강의는 The Rust Programming Language 책을 옮긴 
 - **`task.md`의 경로.** 그림 같은 상대 경로는 항목 폴더 기준으로 찾고, 실습이면 못 찾았을 때 그 실습의 `start/`에서 찾는다.
 - **작업 파일의 그림.** 러너의 문서 조립(v0.1 §10.2)이 `<img src>`가 가리키는 작업 파일도 data URI로 넣는다. 지금은 CSS와 JS만 넣게 되어 있어서, 그림이 든 과제의 미리보기가 깨진다.
 - **강의 상태.** `course.yaml`의 `status: live`인 강의는 ID를 바꾸지 않는다. 확장은 `live` 강의의 학생 팩 버전이 서버와 다르면 경고한다.
-- **테스트 API 추가.** v0.1 §10.3의 helper에 `rect(sel)`을 더하고, 못 찾았을 때의 반환값(`text` → `''`, `attr`·`css`·`rect` → `null`)을 정한다. 레이아웃을 CSS 값이 아니라 결과 위치로 검사하기 위해서다. 테스트 제목은 문자열 하나다.
+- **테스트 API 추가.** v0.1 §10.3의 helper에 `rect(sel)`을 더하고, 못 찾았을 때의 반환값(`text` → `''`, `attr`·`css`·`rect` → `null`)을 정한다. 레이아웃을 CSS 값이 아니라 결과 위치로 검사하기 위해서다. 테스트 제목은 문자열 하나다. `toBeColor`는 투명도까지 비교하고(배경의 기본값 `rgba(0, 0, 0, 0)`은 검정과 다른 색), 실제 값이 `null`이거나 색이 아니면 `.not`이 붙어 있어도 실패한다. 자세한 계약은 course-author 스킬의 `references/tests.md` 2절에 있다.
 
 ### 6.5 자료를 고치는 고리
 

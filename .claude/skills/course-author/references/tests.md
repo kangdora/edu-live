@@ -33,7 +33,14 @@ test(id, title, fn)
 - `title`: 학생 언어. 요구사항 문장과 같다(I4).
 - `fn`: 동기나 async 함수. `expect`가 실패하거나 예외가 나면 그 테스트가 실패한다.
 
-**matcher:** `toBe`, `toEqual`, `toBeTruthy`, `toBeFalsy`, `toContain`, `toMatch`, `toBeGreaterThan`, `toBeLessThan`, `toHaveLength`, `toBeColor`, 그리고 앞에 붙이는 `.not`. `toBeColor('red')`는 계산된 색(`rgb(...)`), 색 이름, `#hex`가 같은 색이면 같다고 본다.
+**matcher:** `toBe`, `toEqual`, `toBeTruthy`, `toBeFalsy`, `toContain`, `toMatch`, `toBeGreaterThan`, `toBeLessThan`, `toHaveLength`, `toBeColor`, 그리고 앞에 붙이는 `.not`.
+
+**`toBeColor(expected)`:**
+
+- 계산된 색(`rgb(…)`, `rgba(…)`)과 기대한 색을 빨강, 초록, 파랑, 투명도까지 비교한다.
+- 기대한 색은 `#rgb`, `#rrggbb`, `rgb(…)`, `rgba(…)`, `transparent`, 그리고 이름 `black`, `white`, `red`, `green`, `blue`, `brown`, `gray`/`grey`, `orange`, `yellow`, `purple`, `pink`로 쓴다. 다른 이름은 테스트 오류다.
+- 실제 값이 없거나 색이 아니면(요소가 없어 `css()`가 `null`) `.not`이 붙어 있어도 실패한다. "검정이 아니다"를 볼 때 요소가 없는 경우가 통과하지 않는다.
+- 기본 계산값: 글자색은 `rgb(0, 0, 0)`(검정), 배경색은 `rgba(0, 0, 0, 0)`(투명)이다. 투명은 검정과 다른 색이다. "배경이 있다"는 `expect(css(sel, 'background-color')).not.toBeColor('transparent')`로 본다.
 
 **helper:**
 
