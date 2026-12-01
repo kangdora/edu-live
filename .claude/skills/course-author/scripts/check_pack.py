@@ -20,6 +20,7 @@ except ImportError:
 # format.md 7.1 / 7.3 -- add a column here when a new student language is added
 HEADINGS = {
     "vi": {"requirements": "Yêu cầu", "expected": "Kết quả mong đợi", "summary": "Tóm tắt"},
+    "ko": {"requirements": "요구사항", "expected": "기대 결과", "summary": "정리"},
 }
 HANGUL = re.compile(r"[가-힣]")
 TAG = re.compile(r"</?[A-Za-z][^>]*>")
@@ -79,8 +80,13 @@ def leaks(s, text):
     return re.search(r"(?<![\w-])" + re.escape(s), text) is not None
 
 
+STUDENT_LANG = {"code": "vi"}  # set from course.yaml; the Hangul check only applies when students do not read Korean
+
+
 def student_text(where, field, value):
-    """I10: student-facing text must not contain Hangul."""
+    """I10: student-facing text must not contain Hangul (unless the student language is Korean)."""
+    if STUDENT_LANG["code"] == "ko":
+        return
     if isinstance(value, str) and HANGUL.search(value):
         err("I10", where, f"{field} contains Korean text (student field)")
 
@@ -111,6 +117,7 @@ def main(root):
     if course.get("status") not in ("draft", "live"):
         err("schema", "course.yaml", "status must be draft or live")
     lang = course.get("language")
+    STUDENT_LANG["code"] = lang
     heads = HEADINGS.get(lang)
     if not heads:
         err("schema", "course.yaml", f"language {lang!r} has no heading table in format.md 7.1")
