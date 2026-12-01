@@ -1,0 +1,113 @@
+:root {
+  --gap: 14px;
+  --radius: 6px;
+  --ok: var(--vscode-testing-iconPassed, #2e8b57);
+  --bad: var(--vscode-testing-iconFailed, #c0392b);
+  --line: var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+}
+body {
+  font-family: var(--vscode-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  padding: 0 18px 40px;
+  max-width: 820px;
+}
+.muted { color: var(--vscode-descriptionForeground); }
+.head { padding-top: 14px; }
+.crumb { color: var(--vscode-descriptionForeground); font-size: 12px; }
+.head h1 { font-size: 22px; margin: 2px 0 10px; }
+
+.toolbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; margin-bottom: 6px;
+  background: var(--vscode-editor-background);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar.plain { position: static; border: 0; }
+.toolbar .spacer { flex: 1; }
+#summary.ok { color: var(--ok); font-weight: 600; }
+#summary.bad { color: var(--bad); font-weight: 600; }
+
+button {
+  font: inherit; font-size: 13px; border-radius: 4px; cursor: pointer;
+  padding: 5px 12px; border: 1px solid transparent;
+}
+button:disabled { opacity: 0.55; cursor: default; }
+button.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+button.primary:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+button.secondary, .levels button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+button.link { background: none; color: var(--vscode-textLink-foreground); padding: 0; }
+
+.desc h2, .sec-title { font-size: 17px; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.desc code { font-family: var(--vscode-editor-font-family); font-size: 0.92em; background: var(--vscode-textCodeBlock-background); padding: 1px 4px; border-radius: 3px; }
+.desc pre, pre.code {
+  font-family: var(--vscode-editor-font-family); font-size: 13px; line-height: 1.5;
+  background: var(--vscode-textCodeBlock-background); padding: 10px 12px; border-radius: var(--radius); overflow-x: auto; margin: 0;
+}
+.desc pre code, pre.code code { background: none; padding: 0; }
+.desc table { border-collapse: collapse; margin: 8px 0; }
+.desc th, .desc td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+.desc img { max-width: 100%; }
+.block { margin: 10px 0 14px; }
+.block pre.code { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.block .frame { margin-top: 0; }
+blockquote { margin: 12px 0; padding: 6px 12px; border-left: 3px solid var(--line); color: var(--vscode-descriptionForeground); }
+blockquote.callout { color: var(--vscode-foreground); border-radius: 0 var(--radius) var(--radius) 0; }
+blockquote.callout.note { border-left-color: var(--vscode-editorWarning-foreground, #c69026); background: color-mix(in srgb, var(--vscode-editorWarning-foreground, #c69026) 10%, transparent); }
+blockquote.callout.try { border-left-color: var(--vscode-textLink-foreground); background: color-mix(in srgb, var(--vscode-textLink-foreground) 10%, transparent); }
+blockquote p { margin: 4px 0; }
+
+/* preview frame: tab bar, page, console */
+.frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 8px 0; background: #fff; }
+.tabbar { background: #dee1e6; padding: 6px 8px 0; display: flex; }
+.tab {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 260px; min-width: 120px; min-height: 20px;
+  background: #fff; color: #202124; font: 12px/1.6 system-ui, sans-serif;
+  padding: 3px 12px; border-radius: 8px 8px 0 0;
+}
+.tab .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; flex: none; }
+.tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame iframe { display: block; width: 100%; border: 0; background: #fff; }
+.console {
+  border-top: 1px solid #ddd; background: #f7f7f7; color: #333;
+  font: 12px/1.5 var(--vscode-editor-font-family, monospace); padding: 6px 10px; max-height: 160px; overflow: auto;
+}
+.console .log.error { color: #c0392b; }
+.console .log.warn { color: #9a6700; }
+/* In the viewport but invisible: Chrome throttles timers in off-screen or hidden cross-origin frames. */
+.check-frame { position: fixed; left: 0; top: 0; width: 800px; height: 600px; border: 0; opacity: 0; pointer-events: none; z-index: -1; }
+.warn { color: var(--vscode-editorWarning-foreground, #9a6700); font-size: 13px; }
+
+/* results */
+ul.results { list-style: none; padding: 0; margin: 6px 0; }
+ul.results li { display: flex; gap: 8px; padding: 3px 0; }
+ul.results .mark { width: 16px; font-weight: 700; flex: none; }
+ul.results li.ok .mark { color: var(--ok); }
+ul.results li.bad .mark { color: var(--bad); }
+.detail { font-size: 12px; color: var(--vscode-descriptionForeground); font-family: var(--vscode-editor-font-family); }
+.errors { margin-top: 8px; padding: 6px 10px; border-left: 3px solid var(--bad); font-family: var(--vscode-editor-font-family); font-size: 12px; }
+
+/* hints */
+.levels { display: flex; flex-direction: column; gap: 6px; }
+.level { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.level .reason { font-size: 12px; color: var(--vscode-descriptionForeground); }
+.level.shown button { opacity: 0.7; }
+.hint { margin-top: 10px; padding: 8px 12px; border-radius: var(--radius); background: var(--vscode-textBlockQuote-background); border-left: 3px solid var(--vscode-textLink-foreground); }
+.hint-label { font-size: 12px; font-weight: 600; color: var(--vscode-textLink-foreground); }
+.hint p { margin: 4px 0; }
+.hint pre { font-family: var(--vscode-editor-font-family); font-size: 13px; background: var(--vscode-textCodeBlock-background); padding: 8px 10px; border-radius: 4px; }
+.hint.l3 pre { user-select: none; -webkit-user-select: none; }
+.slot { color: var(--vscode-textLink-foreground); font-style: italic; }
+
+/* choice */
+.question { margin: 8px 0; }
+.option { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; cursor: pointer; }
+p.ok { color: var(--ok); font-weight: 600; }
+p.bad { color: var(--bad); font-weight: 600; }
+.explain { padding: 6px 12px; border-left: 3px solid var(--line); }
+
+footer { display: flex; gap: 10px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); }
+footer:empty { display: none; }
