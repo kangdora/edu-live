@@ -1,0 +1,6 @@
+# Keep LF everywhere. The pack checkers compare files byte for byte
+# (carry, hints.yaml `apply.find` with "\n"), so CRLF checkouts would break them.
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
