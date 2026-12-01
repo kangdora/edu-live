@@ -14,4 +14,5 @@ options:
   - "Chữ đen trên nền xanh đậm"
 answer: 2
 explain: "Dòng color thiếu dấu ; nên trình duyệt đọc hai dòng thành một và bỏ qua cả hai. Tên quán giữ màu chữ đen như ban đầu và không có màu nền."
+uses: [CSS rule, text color, background color, heading]
 time_limit_sec: 60

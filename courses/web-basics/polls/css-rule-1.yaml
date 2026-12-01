@@ -7,4 +7,5 @@ options:
   - "`h1 { color=\"red\" }`"
 answer: 1
 explain: "Trong CSS, property và giá trị cách nhau bằng dấu :, cuối dòng có dấu ;, và tên màu viết bằng tiếng Anh. Trình duyệt không hiểu “đỏ”, nên bỏ qua cả dòng mà không báo lỗi."
+uses: [CSS rule, style element, text color, heading]
 time_limit_sec: 60

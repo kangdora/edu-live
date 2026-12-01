@@ -15,4 +15,5 @@ options:
   - "“Quán Mưa” to và đậm, rồi “Trà đào mát lạnh”"
 answer: 1
 explain: "Tên trang “Quán Mưa” nằm trong phần head, nên nó chỉ hiện trên tab trình duyệt. Trên trang chỉ có những gì nằm trong phần body."
+uses: [page structure, page title, paragraph]
 time_limit_sec: 60

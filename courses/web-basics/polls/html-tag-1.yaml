@@ -7,4 +7,5 @@ options:
   - "`</p>Cà phê sữa đá<p>`"
 answer: 0
 explain: "Thẻ mở là <p>, thẻ đóng là </p> có thêm dấu / trước tên thẻ. Nội dung nằm ở giữa hai thẻ."
+uses: [element, paragraph]
 time_limit_sec: 60

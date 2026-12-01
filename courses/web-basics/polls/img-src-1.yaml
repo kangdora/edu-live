@@ -7,4 +7,5 @@ options:
   - '`<img alt="images/tra-dao.svg" src="Ly trà đào">`'
 answer: 2
 explain: "src phải ghi đúng tên thư mục và tên file ảnh: images/tra-dao.svg. Dòng đầu tiên viết sai tên thuộc tính (scr), nên trình duyệt không biết lấy ảnh ở đâu."
+uses: [image, attribute]
 time_limit_sec: 60
