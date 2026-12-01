@@ -1,0 +1,115 @@
+{
+  "name": "edu-live",
+  "displayName": "edu-live",
+  "description": "Course panel, preview, checking and step-by-step hints for edu-live course packs (prototype, no server).",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "edu-live",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:course.yaml",
+    "workspaceContains:*/course.yaml",
+    "workspaceContains:courses/*/course.yaml"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eduLive",
+          "title": "edu-live",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eduLive": [
+        {
+          "id": "eduLive.course",
+          "name": "Bài học"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "eduLive.openTask",
+        "title": "edu-live: Mở bài"
+      },
+      {
+        "command": "eduLive.check",
+        "title": "edu-live: Kiểm tra"
+      },
+      {
+        "command": "eduLive.resetTask",
+        "title": "edu-live: Làm lại từ đầu",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "eduLive.reload",
+        "title": "edu-live: Tải lại khóa học",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "eduLive.reload",
+          "when": "view == eduLive.course",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "eduLive.resetTask",
+          "when": "view == eduLive.course && viewItem == exercise",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "eduLive.openTask",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "eduLive.check",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter"
+      }
+    ],
+    "configuration": {
+      "title": "edu-live",
+      "properties": {
+        "eduLive.coursePath": {
+          "type": "string",
+          "default": "",
+          "description": "Folder of the course pack (the one with course.yaml). Relative paths start from the workspace folder. Empty: search the workspace."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

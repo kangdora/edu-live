@@ -17,3 +17,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Extension build output and the local student test workspace
+packages/extension/dist/
+playground/
