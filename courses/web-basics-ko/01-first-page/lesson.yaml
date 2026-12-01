@@ -1,0 +1,9 @@
+title: "첫 웹 페이지"
+goals:
+  - "여는 태그와 닫는 태그로 HTML 요소를 쓴다"
+  - "제목과 문단으로 내 카페를 소개한다"
+items:
+  - 01-what-is-html
+  - 02-cafe-name
+polls:
+  - { id: html-tag-1, after: 02-cafe-name }

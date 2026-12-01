@@ -1,0 +1,8 @@
+kind: closed
+title: "내 카페 이름"
+uses: [element, heading, paragraph]
+entry: index.html
+files: [index.html]
+ai:
+  objectives: "h1으로 카페 이름을, p로 소개 문장을 쓴다. 여는 태그와 닫는 태그를 짝 맞춰 쓰는 연습"
+  spoilers: []   # task.md가 h1, p를 이미 말하고, 나머지 답은 코드라서 L1 형식 검사가 막는다

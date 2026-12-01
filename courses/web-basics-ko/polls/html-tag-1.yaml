@@ -1,0 +1,11 @@
+id: html-tag-1
+question: "문단 요소를 바르게 쓴 줄은 어느 것일까요?"
+options:
+  - "`<p>아이스 아메리카노</p>`"
+  - "`<p>아이스 아메리카노<p>`"
+  - "`p>아이스 아메리카노</p`"
+  - "`</p>아이스 아메리카노<p>`"
+answer: 0
+explain: "여는 태그는 <p>, 닫는 태그는 이름 앞에 /가 붙은 </p>예요. 내용은 두 태그 사이에 써요."
+uses: [element, paragraph]
+time_limit_sec: 60

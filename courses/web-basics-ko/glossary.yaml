@@ -1,0 +1,33 @@
+# 개념(introduces/uses에 쓰는 것)과 일반 용어를 함께 싣는다.
+- term: element
+  text: "요소"
+  note: "여는 태그, 내용, 닫는 태그를 합친 것. 태그(tag)라는 말과 함께 가르친다"
+- term: tag
+  text: "태그"
+  note: "<p>처럼 꺾쇠괄호로 쓰는 표시. 내용이 어떤 종류인지 브라우저에 알려 준다. 일반 용어(개념은 element)"
+- term: opening tag
+  text: "여는 태그"
+  note: "<p>. 일반 용어(개념은 element)"
+- term: closing tag
+  text: "닫는 태그"
+  note: "</p>. 이름 앞에 / 가 붙는다. 일반 용어(개념은 element)"
+- term: heading
+  text: "제목"
+  note: "h1~h6. 레슨 1에서는 h1만 다루고 학생 글에서는 '큰 제목'이라고도 풀어 쓴다. 나중에 title 요소는 '제목'과 겹치지 않게 '탭 이름'으로 부른다"
+- term: paragraph
+  text: "문단"
+  note: "p"
+- term: browser
+  text: "브라우저"
+- term: preview
+  text: "미리보기"
+  note: "확장 패널의 미리보기"
+- term: file
+  text: "파일"
+  note: "일반 용어"
+- term: comment
+  text: "주석"
+  note: "<!-- … -->. 시작 파일에서 쓸 자리를 표시한다. 일반 용어"
+- term: input method
+  text: "입력기"
+  note: "한글/영문 입력 전환(한/영 키). 코드는 영문 입력으로 친다. 일반 용어"
