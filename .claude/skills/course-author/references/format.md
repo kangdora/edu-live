@@ -325,7 +325,9 @@ AI 튜터가 단계별로 받는 필드:
 | 팩 | 만드는 법 | 들어가는 것 | 누가 여나 |
 |---|---|---|---|
 | 전체 | 강의 팩 폴더 그대로 | 전부 | 강사 VS Code, 서버(방을 만들 때 업로드) |
-| 학생용 | `edu-live pack courses/<id>` | `solution/`과 `instructor.md`를 뺀 전부 | 학생 VS Code |
+| 학생용 | `node packages/cli/edu-live.mjs pack courses/<id>` (zip) | 전체에서 `solution/`, `instructor.md`, `polls/`, `hints.yaml`의 `apply`를 뺀 것 | 학생 VS Code |
+
+`polls/`는 정답이 들어 있고 대시보드가 전체 팩에서 읽는다. `apply`는 정답 줄로 만든 검사용 편집이다. `tests.js`와 `hints.yaml`(나머지)은 남는다. 로컬 채점과 AI가 없을 때의 힌트에 필요하다. `pack`은 만들기 전에 두 검사(§14)를 돌리고, 실패하면 만들지 않는다.
 
 ## 13. 힌트 규칙 선택
 

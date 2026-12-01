@@ -1,0 +1,16 @@
+{
+  "name": "edu-live-cli",
+  "version": "0.0.1",
+  "private": true,
+  "description": "edu-live course pack tools: validate, pack (student zip).",
+  "type": "module",
+  "bin": {
+    "edu-live": "./edu-live.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}
