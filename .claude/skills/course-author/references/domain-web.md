@@ -154,11 +154,11 @@ test('logs_menu', 'In tên các món ra Console', () => {
 
 ## 5. 브라우저가 필요한 테스트
 
-다음을 쓰는 테스트는 진짜 브라우저에서만 의미가 있다. `scripts/run_tests.js`(jsdom)는 이런 테스트를 SKIP으로 보고하고, 확장의 러너와 `edu-live validate`는 그대로 돌린다.
+다음을 쓰는 테스트는 진짜 브라우저에서만 의미가 있다.
 
-- `css(…)`: 계산된 스타일
+- `css(…)`, `getComputedStyle`: 계산된 스타일
 - `rect(…)`, `getBoundingClientRect`: 위치와 크기
 
-그림 로딩(`complete`, `naturalWidth`)은 `run_tests.js`가 흉내 낸다. `src`가 `files`에 있는 그림을 가리키면 불러온 것으로, 아니면 못 불러온 것으로 본다. 실제 브라우저의 동작(파일이 깨졌거나 SVG에 크기가 없는 경우)까지는 확인하지 못한다.
+`scripts/run_tests.js --browser`는 headless Chrome이나 Edge에서 돌리므로 이런 테스트도 그대로 확인한다. CSS나 레이아웃을 다루는 레슨은 이 모드로 검사한다. 판단만으로는 캐스케이드, `;`를 빠뜨렸을 때 함께 무시되는 범위, 파서가 틀린 마크업을 고치는 방식을 확신할 수 없다.
 
-SKIP된 테스트가 있으면 보고에 적고, 정답으로 통과하는지는 판단으로 확인한다.
+`--browser` 없이(jsdom) 돌리면 이런 테스트는 SKIP된다. 테스트를 돌리는 중에 `css()`나 `rect()`를 부르면 SKIP으로 바뀌므로, 테스트 밖에서 정의한 도우미 함수가 불러도 잡힌다. 그림 로딩(`complete`, `naturalWidth`)은 흉내 낸다. `src`가 `files`에 있는 그림을 가리키면 불러온 것으로, 아니면 못 불러온 것으로 본다. SKIP이 남으면 보고에 적고, 통과했다고 쓰지 않는다.

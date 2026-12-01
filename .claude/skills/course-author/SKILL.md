@@ -168,8 +168,9 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 1. `edu-live validate`가 있으면 돌린다: `npx edu-live validate courses/<course-id>`
 2. 없으면 동봉한 스크립트를 쓴다.
    - `python scripts/check_pack.py courses/<course-id>`: 파일만 보고 확인하는 정적 검사. I1(`uses`), I4, I5, I7, I8(앞), I9(앞), I10(한글), I13(개수)
-   - `node scripts/run_tests.js courses/<course-id>`: jsdom으로 테스트를 돌린다. I2, I3, I6(`apply`가 있는 실수). 그림 로딩은 흉내 내고, 계산된 스타일과 위치처럼 진짜 브라우저가 필요한 테스트는 SKIP으로 보고한다.
-   - 필요한 것: Python의 PyYAML, Node의 jsdom. jsdom은 스킬 폴더에 설치하지 말고 임시 폴더에 설치한 뒤 `NODE_PATH`로 가리킨다.
+   - `node scripts/run_tests.js courses/<course-id> --browser`: 설치된 Chrome이나 Edge를 headless로 띄워 테스트를 돌린다. I2, I3, I6(`apply`가 있는 실수). 스타일, 위치, 그림 로딩이 진짜라서 건너뛰는 테스트가 없다. 브라우저를 못 찾으면 `--browser=<경로>`나 환경 변수 `EDU_BROWSER`로 알려 준다.
+   - 브라우저가 없을 때만 `--browser` 없이 돌린다(jsdom). 그림 로딩은 흉내 내고, `css()`나 `rect()`를 부르는 테스트는 SKIP으로 보고한다. 그 테스트에 달린 I2, I3, I6도 SKIP이 된다.
+   - 필요한 것: Python의 PyYAML, Node의 yaml(jsdom 모드는 jsdom도). 스킬 폴더에 설치하지 말고 임시 폴더에 설치한 뒤 `NODE_PATH`로 가리킨다.
 3. 판단 검사: I1(본문), I6(`apply`가 없는 실수), I9(본문), I10, I11, I12, I13(시간)을 읽으면서 확인한다.
 4. 보고에는 기계 검사 결과, 판단 검사 결과, SKIP되었거나 돌리지 못한 검사를 나눠 적는다. 돌리지 못한 검사를 통과했다고 쓰지 않는다.
 

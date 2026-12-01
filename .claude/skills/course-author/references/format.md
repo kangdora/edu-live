@@ -330,5 +330,6 @@ AI 튜터가 단계별로 받는 필드:
 | 도구 | 확인하는 불변식 |
 |---|---|
 | `scripts/check_pack.py` | 스키마와 참조, I1(`uses`), I4, I5, I7(이론과 같은 레슨 실습의 정답 대조 포함), I8(파일 내용), I9(`introduces`, `uses`), I10(학생 필드의 한글), I13(개수), 강사 노트의 필수 절 |
-| `scripts/run_tests.js` | I2, I3, I6(`apply`가 있는 실수). 그림 로딩은 흉내 내고, 계산된 스타일과 위치가 필요한 테스트는 SKIP |
+| `scripts/run_tests.js --browser` | I2, I3, I6(`apply`가 있는 실수). headless Chrome/Edge에서 돌려 SKIP이 없다 |
+| `scripts/run_tests.js`(jsdom) | 위와 같다. 그림 로딩은 흉내 내고, `css()`/`rect()`를 부르는 테스트는 SKIP |
 | `edu-live validate` (확장 개발 후) | 위 전부. 테스트는 실제 브라우저 러너로 돌린다 |

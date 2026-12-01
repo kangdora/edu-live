@@ -67,6 +67,6 @@ test(id, title, fn)
 
 ## 4. 확인
 
-- I2, I3, I6은 `scripts/run_tests.js`로 돌려 본다. 그림 로딩은 흉내 내고, 계산된 스타일과 위치가 필요한 테스트(`domain-web.md` 5절)는 SKIP된다.
+- I2, I3, I6은 `scripts/run_tests.js --browser`로 돌려 본다. 브라우저가 없으면 `--browser` 없이(jsdom) 돌리는데, 그때는 계산된 스타일과 위치가 필요한 테스트(`domain-web.md` 5절)가 SKIP되고, 그 테스트에 달린 I2, I3, I6도 SKIP으로 보고된다.
 - 돌릴 수 없으면 정답 HTML을 머릿속에서 DOM으로 그려 테스트를 한 줄씩 따라간다. 선택자(`ul li`, `h1 p`)와 경계값(`toBeGreaterThan(2)`가 "3개 이상"인지)을 특히 본다. 이때는 보고에 "판단으로 확인"이라고 적는다.
 - HTML 파서는 틀린 마크업을 고쳐서 읽는다(닫는 태그가 없으면 다음 요소를 안에 넣는 식). 실수를 재현한 코드가 실제로 어떤 DOM이 되는지는 짐작하지 말고 돌려서 확인한다.
