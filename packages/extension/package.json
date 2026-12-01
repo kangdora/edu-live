@@ -58,6 +58,10 @@
       {
         "command": "eduLive.resetAll",
         "title": "edu-live: Reset all progress and work files"
+      },
+      {
+        "command": "eduLive.exportSignals",
+        "title": "edu-live: Export signals for revising the material (CSV)"
       }
     ],
     "menus": {
@@ -71,6 +75,11 @@
           "command": "eduLive.resetAll",
           "when": "view == eduLive.course",
           "group": "9_reset"
+        },
+        {
+          "command": "eduLive.exportSignals",
+          "when": "view == eduLive.course",
+          "group": "8_signals"
         }
       ],
       "view/item/context": [

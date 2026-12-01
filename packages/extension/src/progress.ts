@@ -32,6 +32,10 @@ export interface ItemProgress {
   lastCheck?: CheckResult;
   /** choice items: last selected options */
   selected?: number[];
+  /** signals for revising the material (v0.2 6.5): "hard to understand" presses per section id */
+  hard?: Record<string, number>;
+  /** checks in which each test did not pass, per test id */
+  testFails?: Record<string, number>;
 }
 
 const KEY = 'eduLive.progress.v1';

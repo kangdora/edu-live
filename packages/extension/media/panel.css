@@ -41,6 +41,13 @@ button.primary:hover:not(:disabled) { background: var(--vscode-button-hoverBackg
 button.secondary, .levels button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
 button.link { background: none; color: var(--vscode-textLink-foreground); padding: 0; }
 
+h2.section { display: flex; align-items: baseline; gap: 10px; }
+button.hard {
+  margin-left: auto; font-size: 11px; font-weight: normal; padding: 1px 8px;
+  background: none; color: var(--vscode-descriptionForeground); border: 1px solid var(--line); border-radius: 10px;
+}
+button.hard:hover:not(:disabled) { color: var(--vscode-foreground); border-color: var(--vscode-focusBorder); }
+.hard-note { font-size: 12px; color: var(--vscode-descriptionForeground); margin: -2px 0 8px; }
 .desc h2, .sec-title { font-size: 17px; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .desc code { font-family: var(--vscode-editor-font-family); font-size: 0.92em; background: var(--vscode-textCodeBlock-background); padding: 1px 4px; border-radius: 3px; }
 .desc pre, pre.code {

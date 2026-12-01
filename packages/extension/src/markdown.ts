@@ -88,8 +88,18 @@ export function renderTask(item: Item, runnerSrc: string, runIdPrefix: string): 
     return kind ? `<blockquote class="callout ${kind}"><p><strong>${word}</strong>` : all;
   });
   // ## sections get anchors (the AI "hard to understand" button will hang off these later)
-  html = html.replace(/<h2>/g, '<h2 class="section">');
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (all, inner: string) =>
+    `<h2 class="section" data-section="${sectionId(inner.replace(/<[^>]+>/g, ''))}">${inner}</h2>`);
   return { html, previews };
+}
+
+/**
+ * A ## section's id: its title as a slug (DESIGN v0.2 6.4). Signals are counted per id, so a renamed title
+ * starts a new count; live courses keep their titles (invariant I11).
+ */
+export function sectionId(title: string): string {
+  const decoded = title.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+  return decoded.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
 }
 
 export function renderMarkdown(src: string): string {

@@ -150,6 +150,22 @@
     app.innerHTML = body;
 
     // preview blocks inside the description
+    // "Hard to understand" on every ## section. M1 records it as a signal for revising the material; with a
+    // class server (M2) it will ask the AI tutor to explain that section again.
+    app.querySelectorAll('h2.section').forEach((h) => {
+      const btn = document.createElement('button');
+      btn.className = 'hard';
+      btn.textContent = UI.hardButton;
+      btn.addEventListener('click', () => {
+        vscode.postMessage({ type: 'hard', section: h.dataset.section || '' });
+        btn.disabled = true;
+        const note = document.createElement('p');
+        note.className = 'hard-note';
+        note.textContent = UI.hardNoted;
+        h.insertAdjacentElement('afterend', note);
+      });
+      h.appendChild(btn);
+    });
     app.querySelectorAll('.el-preview').forEach((slot) => {
       const i = Number(slot.dataset.preview);
       const p = t.previews[i];

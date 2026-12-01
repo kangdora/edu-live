@@ -7,6 +7,7 @@ export type FromWebview =
   | { type: 'check' }
   | { type: 'checkResult'; runId: string; results: { id: string; status: string; message?: string }[]; errors: string[]; logs: { level: string; text: string }[] }
   | { type: 'hint'; level: 1 | 2 | 3 }
+  | { type: 'hard'; section: string }
   | { type: 'markDone' }
   | { type: 'choice'; selected: number[] }
   | { type: 'next' }

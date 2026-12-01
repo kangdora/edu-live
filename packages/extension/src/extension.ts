@@ -195,6 +195,7 @@ class Controller {
       status: passed ? 'passed' : 'failed',
       attempts: p.attempts + 1,
       checksSinceHint: p.checksSinceHint + 1,
+      testFails: results.reduce((acc, r) => (r.status === 'pass' ? acc : { ...acc, [r.id]: (acc[r.id] ?? 0) + 1 }), p.testFails ?? {}),
       lastCheck: { results, errors: m.errors, logs: m.logs, missingRefs: run.missingRefs, at: Date.now() },
     }));
     this.log.appendLine(`[check] ${run.item.id}: ${results.map((r) => `${r.status === 'pass' ? '✓' : '✗'} ${r.id}${r.status === 'pass' ? '' : ` (${r.status}: ${r.message ?? ''})`}`).join('  ')}${m.errors.length ? `  errors: ${m.errors.join('; ')}` : ''}`);
@@ -231,6 +232,36 @@ class Controller {
     // again (or asks), so the student keeps their project instead of getting the example solution.
     this.work.clear(item);
     await this.open(item.id);
+  }
+
+  /**
+   * Writes this PC's signals for revising the material (DESIGN v0.2 6.5, course-author pedagogy.md 6) as a
+   * long CSV: one row per item and signal. Files from several PCs can be concatenated as they are.
+   */
+  async exportSignals(): Promise<void> {
+    if (!this.course || !this.progress) return;
+    const course = this.course;
+    const rows: (string | number)[][] = [['course', 'version', 'item', 'target', 'signal', 'value']];
+    for (const item of course.items) {
+      const p = this.progress.get(item.id);
+      const row = (target: string, signal: string, value: number) => rows.push([course.id, course.version, item.id, target, signal, value]);
+      for (const [section, n] of Object.entries(p.hard ?? {})) row(section, 'hard', n);
+      if (p.status === 'new' && !p.hard) continue;
+      row('', 'status_' + p.status, 1);
+      if (this.isExercise(item) || item.kind === 'choice') row('', 'attempts', p.attempts);
+      if (this.isExercise(item)) {
+        row('', 'max_hint', p.hints.length ? Math.max(...p.hints.map((h) => h.level)) : 0);
+        for (const [test, n] of Object.entries(p.testFails ?? {})) row(test, 'test_fail', n);
+      }
+    }
+    const csv = rows.map((r) => r.map((v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))).join(',')).join('\n') + '\n';
+    const target = await vscode.window.showSaveDialog({
+      defaultUri: vscode.Uri.file(path.join(this.workspace, `edu-live-signals-${course.id}.csv`)),
+      filters: { CSV: ['csv'] },
+    });
+    if (!target) return;
+    fs.writeFileSync(target.fsPath, '﻿' + csv, 'utf8'); // BOM so Excel reads UTF-8
+    void vscode.window.showInformationMessage(`edu-live: ${rows.length - 1} signal rows → ${target.fsPath}`);
   }
 
   /** Starts the whole course over: progress and every work file. For demos and for reusing a classroom PC. */
@@ -285,6 +316,12 @@ class Controller {
           await vscode.window.showTextDocument(doc, { viewColumn: vscode.ViewColumn.One });
         }
         return;
+      case 'hard':
+        if (item && this.progress) {
+          this.progress.update(item.id, (p) => ({ ...p, hard: { ...(p.hard ?? {}), [m.section]: (p.hard?.[m.section] ?? 0) + 1 } }));
+          this.log.appendLine(`[hard] ${item.id} # ${m.section}`);
+        }
+        return;
       case 'markDone':
         if (item && this.progress) {
           this.progress.update(item.id, (p) => ({ ...p, status: 'done' }));
@@ -324,6 +361,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
       c.reset(typeof node === 'string' ? node : node?.item?.id)),
     vscode.commands.registerCommand('eduLive.reload', () => c.reload()),
     vscode.commands.registerCommand('eduLive.resetAll', () => c.resetAll()),
+    vscode.commands.registerCommand('eduLive.exportSignals', () => c.exportSignals()),
     vscode.workspace.onDidChangeTextDocument((e) => c.schedulePreview(e.document.uri.fsPath)),
     vscode.workspace.onDidSaveTextDocument((d) => c.schedulePreview(d.uri.fsPath)),
     vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('eduLive.coursePath')) c.load(); }),
