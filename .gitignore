@@ -21,4 +21,5 @@ Thumbs.db
 # Extension build output and the local student test workspace
 packages/extension/dist/
 playground*/
+.test-out/
 dist-packs/

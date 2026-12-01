@@ -124,7 +124,9 @@
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "package": "node scripts/build.mjs --production && vsce package --no-dependencies --skip-license --allow-missing-repository -o edu-live.vsix"
+    "package": "node scripts/build.mjs --production && vsce package --no-dependencies --skip-license --allow-missing-repository -o edu-live.vsix",
+    "test": "node scripts/test.mjs",
+    "test:unit": "node scripts/test.mjs --unit"
   },
   "dependencies": {
     "acorn": "^8.19.0",
