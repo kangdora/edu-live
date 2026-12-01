@@ -9,7 +9,7 @@ import { escapeHtml, renderInline, renderMarkdown, renderTask } from './markdown
 import { TaskPanel, type FromWebview } from './panel';
 import { ProgressStore, type ShownHint, type TestResult } from './progress';
 import { CourseTree } from './tree';
-import { T } from './ui-text';
+import { T, setLanguage } from './ui-text';
 import { Work } from './work';
 
 class Controller {
@@ -61,6 +61,7 @@ class Controller {
     for (const i of issues) this.log.appendLine(`[course] ${i}`);
     if (issues.length) void vscode.window.showWarningMessage(`edu-live: ${issues.length} problem(s) in the course pack. See Output › edu-live.`);
     if (!course) return;
+    setLanguage(course.language);
     this.course = course;
     this.progress = new ProgressStore(this.ctx.workspaceState, course.id);
     this.progress.onChange(() => this.tree.refresh());

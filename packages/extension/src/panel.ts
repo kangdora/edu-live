@@ -81,7 +81,7 @@ export class TaskPanel {
       'frame-src data: blob: about:',
     ].join('; ');
     return `<!DOCTYPE html>
-<html lang="vi">
+<html lang="${T.lang}">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">

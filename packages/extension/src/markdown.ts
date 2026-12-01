@@ -14,7 +14,8 @@ export interface Rendered {
   previews: { doc: string; code?: string; lang: string }[];
 }
 
-const CALLOUTS: Record<string, string> = { 'Lưu ý:': 'note', 'Thử xem:': 'try' };
+// format.md 7.3, every student language
+const CALLOUTS: Record<string, string> = { 'Lưu ý:': 'note', 'Thử xem:': 'try', '주의:': 'note', '해 보기:': 'try' };
 
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
