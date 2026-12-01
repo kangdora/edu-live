@@ -11,9 +11,7 @@ test('css_not_on_page', 'Mã CSS không hiện ra trên trang', () => {
 
 // 색은 학생이 고른다. 기본 글자색(검정)만 아니면 된다.
 // 베트남어 색 이름, property 오타, : 대신 = 같은 실수는 그 줄이 무시되어 검정으로 남는다.
-// </style>을 빠뜨리면 h1까지 CSS로 읽혀 사라지고 css()가 null이 되므로, 값이 있는지 먼저 본다.
+// </style>을 빠뜨리면 h1까지 CSS로 읽혀 사라지고 css()가 null이 된다. null은 .not.toBeColor에서도 실패한다.
 test('name_has_color', 'Tên quán (h1) có màu chữ, không phải màu đen', () => {
-  const color = css('h1', 'color');
-  expect(color).toBeTruthy();
-  expect(color).not.toBeColor('black');
+  expect(css('h1', 'color')).not.toBeColor('black');
 });

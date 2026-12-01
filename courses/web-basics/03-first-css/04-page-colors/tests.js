@@ -17,7 +17,5 @@ test('page_has_background', 'Trang có màu nền, không phải màu trắng', 
 
 // h1의 배경도 처음에는 투명이다. color 줄 끝의 ; 를 빠뜨리면 두 줄이 함께 무시되어 투명으로 남는다(03 이론의 틀려 보기).
 test('name_has_background', 'Tên quán (h1) có màu nền', () => {
-  const bg = css('h1', 'background-color');
-  expect(bg).toBeTruthy();
-  expect(bg !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(bg)).toBe(true);
+  expect(css('h1', 'background-color')).not.toBeColor('transparent');
 });
