@@ -1,0 +1,58 @@
+- when:
+    failing: [has_img]
+  mistakes:
+    - text: "태그 이름을 잘못 썼다(<ing src=...>) → 그 자리에 아무것도 안 보인다"
+      apply:
+        - { file: index.html, find: "<img ", replace: "<ing " }
+    - text: "여는 꺾쇠 < 를 빠뜨렸다(img src=...>) → 코드가 글자로 화면에 그대로 보인다"
+      apply:
+        - { file: index.html, find: "<img ", replace: "img " }
+    - "img를 쓰지 않고 파일 이름(images/cafe.svg)만 글로 적었다 → 파일 이름 글자만 보인다"
+  l1: "Ở chỗ bạn muốn đặt ảnh, phần xem trước đang hiện gì: không có gì, hay một dòng chữ lạ? Hãy so sánh dòng bạn viết với ví dụ trong bài “Thêm ảnh vào trang”, từng ký tự một."
+  l2: |
+    Ảnh được đặt lên trang bằng phần tử img. Thẻ mở bắt đầu bằng dấu < và tên thẻ img, và img không có thẻ đóng. File ảnh được ghi trong một thuộc tính. Viết trong phần body, bên dưới câu giới thiệu:
+    ```html
+    <___ ___="images/cafe.svg" alt="Mô tả ảnh">
+    ```
+  l3:
+    file: index.html
+    at: "</p>"
+    code: |
+      <img src="images/cafe.svg" alt="{{mô tả ảnh của bạn}}">
+
+- when:
+    failing: [img_loads]
+  mistakes:
+    - text: "src를 scr로 썼다 → 깨진 그림 아이콘과 alt 글만 보인다"
+      apply:
+        - { file: index.html, find: "src=", replace: "scr=" }
+    - text: "폴더 이름을 빠뜨렸다(src=\"cafe.svg\") → 깨진 그림 아이콘과 alt 글만 보인다"
+      apply:
+        - { file: index.html, find: "images/cafe.svg", replace: "cafe.svg" }
+    - text: "확장자를 다르게 썼다(cafe.png, cafe.jpg) → 깨진 그림 아이콘과 alt 글만 보인다"
+      apply:
+        - { file: index.html, find: "cafe.svg", replace: "cafe.png" }
+    - text: "입력기를 베트남어(V) 모드로 둔 채 파일 이름을 쳐서 글자가 바뀌었다(예: càe.svg) → 깨진 그림 아이콘과 alt 글만 보인다"
+      apply:
+        - { file: index.html, find: "cafe.svg", replace: "càe.svg" }
+  l1: "Ở chỗ ảnh, phần xem trước đang hiện gì: ảnh ly cà phê, hay một biểu tượng ảnh vỡ kèm mô tả ảnh của bạn? Nếu là ảnh vỡ, trình duyệt không tìm thấy file ảnh. Hãy so sánh dòng bạn viết với ví dụ trong bài “Thêm ảnh vào trang”, nhất là tên thư mục và tên file, từng ký tự một."
+  l2: "Thuộc tính src cho trình duyệt biết lấy ảnh ở đâu. Tên thuộc tính phải là src, và giá trị phải giống hệt tên thư mục và tên file thật: images/cafe.svg (thư mục images, dấu /, rồi tên file cafe.svg). Hãy kiểm tra từng ký tự, và gõ lại bằng chế độ tiếng Anh (E) để bộ gõ không tự thêm dấu."
+
+- when:
+    failing: [img_has_alt]
+  mistakes:
+    - text: "alt를 쓰지 않았다 → 그림은 보이지만, 그림을 못 불러올 때 대신 보일 글이 없다"
+      apply:
+        - { file: index.html, find: " alt=\"Ly cà phê trứng của quán\"", replace: "" }
+    - text: "alt=\"\"로 비워 두었다 → 그림은 보이지만 설명이 없다"
+      apply:
+        - { file: index.html, find: "alt=\"Ly cà phê trứng của quán\"", replace: "alt=\"\"" }
+    - text: "alt를 atl로 썼다 → 속성 이름이 틀려서 alt가 없는 것과 같다"
+      apply:
+        - { file: index.html, find: "alt=", replace: "atl=" }
+  l1: "Ảnh của bạn đã hiện ra. Nhưng nếu một ngày file ảnh bị mất, người xem sẽ thấy gì ở chỗ đó? Hãy xem lại phần “Thử viết sai tên file” trong bài “Thêm ảnh vào trang”."
+  l2: |
+    Mô tả ảnh là thuộc tính alt: một câu ngắn nói ảnh có gì. Khi ảnh không hiện được, trình duyệt hiện câu này thay cho ảnh. Viết nó trong thẻ img, sau src, cách một dấu cách, và đừng để trống:
+    ```html
+    <img src="images/cafe.svg" ___="Mô tả ảnh của bạn">
+    ```

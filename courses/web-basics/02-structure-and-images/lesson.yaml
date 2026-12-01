@@ -1,0 +1,13 @@
+title: "Cấu trúc trang và ảnh"
+goals:
+  - "Phân biệt phần head và phần body của một trang"
+  - "Đặt tên quán lên tab trình duyệt bằng tên trang (title)"
+  - "Thêm ảnh có mô tả ảnh vào trang bằng thuộc tính"
+items:
+  - 01-page-structure
+  - 02-tab-name
+  - 03-images
+  - 04-cafe-photo
+polls:
+  - { id: head-body-1, after: 02-tab-name }
+  - { id: img-src-1, after: 04-cafe-photo }

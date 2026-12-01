@@ -1,0 +1,18 @@
+id: head-body-1
+question: |
+  Trong phần xem trước, bạn sẽ thấy gì?
+  ```html
+  <head>
+    <title>Quán Mưa</title>
+  </head>
+  <body>
+    <p>Trà đào mát lạnh</p>
+  </body>
+  ```
+options:
+  - "“Quán Mưa” rồi “Trà đào mát lạnh”, chữ thường"
+  - "Chỉ có “Trà đào mát lạnh”"
+  - "“Quán Mưa” to và đậm, rồi “Trà đào mát lạnh”"
+answer: 1
+explain: "Tên trang “Quán Mưa” nằm trong phần head, nên nó chỉ hiện trên tab trình duyệt. Trên trang chỉ có những gì nằm trong phần body."
+time_limit_sec: 60

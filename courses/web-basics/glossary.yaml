@@ -28,3 +28,46 @@
 - term: preview
   text: "phần xem trước"
   note: "확장 패널의 미리보기"
+# 레슨 2
+- term: page structure
+  text: "cấu trúc trang"
+  note: "<!DOCTYPE html>, html, head, body로 이루어진 HTML 파일의 뼈대. head와 body는 떼어 설명할 수 없어 한 개념으로 묶는다. meta charset은 이 안에서 한 줄로만 소개한다"
+- term: head
+  text: "phần head"
+  note: "<head>…</head>. 페이지에 대한 정보(title, meta). 화면에 보이지 않는다. 일반 용어(개념은 page structure)"
+- term: body
+  text: "phần body"
+  note: "<body>…</body>. 화면에 보이는 내용. 일반 용어(개념은 page structure)"
+- term: page title
+  text: "tên trang"
+  note: "title 요소. 브라우저 탭에 보이는 이름. heading(tiêu đề)과 헷갈리지 않게 'tiêu đề trang'이라고 하지 않는다"
+- term: browser tab
+  text: "tab trình duyệt"
+  note: "일반 용어"
+- term: attribute
+  text: "thuộc tính"
+  note: "여는 태그 안에 이름=\"값\"으로 쓰는 추가 정보. 레슨 2에서는 src, alt, lang만 다룬다"
+- term: image
+  text: "ảnh"
+  note: "img 요소. 닫는 태그가 없다. src(파일 위치)와 alt(설명)를 쓴다. 'hình ảnh'이라고 하지 않는다"
+- term: alt text
+  text: "mô tả ảnh"
+  note: "alt 속성의 값. 그림을 불러오지 못하면 그 자리에 대신 보인다. 일반 용어(개념은 image, attribute)"
+- term: file
+  text: "file"
+  note: "일반 용어. 'tệp'이라고 하지 않는다"
+- term: folder
+  text: "thư mục"
+  note: "일반 용어. src의 images/cafe.svg는 images 폴더 안의 cafe.svg"
+- term: value
+  text: "giá trị"
+  note: "속성의 값. tên=\"giá trị\"의 따옴표 안. 일반 용어(개념은 attribute)"
+- term: code
+  text: "mã"
+  note: "학생이 쓰는 HTML 글. 'code'라고 하지 않는다. 일반 용어(레슨 1부터 썼다)"
+- term: comment
+  text: "chú thích"
+  note: "<!-- … -->. 시작 파일에서 쓸 자리를 표시한다. 일반 용어(레슨 1부터 썼다)"
+- term: input method
+  text: "bộ gõ"
+  note: "Unikey, EVKey 같은 베트남어 입력기. 코드는 영어(E) 모드, 화면에 보일 글은 베트남어(V) 모드. 일반 용어"

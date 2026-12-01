@@ -1,0 +1,4 @@
+kind: theory
+title: "Cấu trúc trang"
+introduces: [page structure, page title]   # 핵심은 page structure(head와 body), page title은 head에 들어가는 첫 예
+uses: [element, heading, paragraph]

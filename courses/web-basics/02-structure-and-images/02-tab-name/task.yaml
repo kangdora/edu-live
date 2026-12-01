@@ -1,0 +1,9 @@
+kind: closed
+title: "Tên quán trên tab"
+uses: [page structure, page title, heading]
+entry: index.html
+files: [index.html]
+carry: previous
+ai:
+  objectives: "head 안의 title을 가게 이름(h1과 같은 글)으로 바꾼다. head는 페이지에 대한 정보, body는 화면에 보이는 내용이라는 구분을 연습"
+  spoilers: []   # task.md가 title, head, h1을 이미 말하고, 나머지 답은 학생의 가게 이름이다

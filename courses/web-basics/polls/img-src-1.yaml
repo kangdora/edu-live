@@ -1,0 +1,10 @@
+id: img-src-1
+question: "File ảnh nằm ở `images/tra-dao.svg`. Dòng nào làm ảnh hiện ra trên trang?"
+options:
+  - '`<img scr="images/tra-dao.svg" alt="Ly trà đào">`'
+  - '`<img src="tra-dao.svg" alt="Ly trà đào">`'
+  - '`<img src="images/tra-dao.svg" alt="Ly trà đào">`'
+  - '`<img alt="images/tra-dao.svg" src="Ly trà đào">`'
+answer: 2
+explain: "src phải ghi đúng tên thư mục và tên file ảnh: images/tra-dao.svg. Dòng đầu tiên viết sai tên thuộc tính (scr), nên trình duyệt không biết lấy ảnh ở đâu."
+time_limit_sec: 60

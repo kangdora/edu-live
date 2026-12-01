@@ -1,11 +1,12 @@
 id: web-basics
-version: 0.1.0
+version: 0.2.0
 status: draft
 title: "Lập trình web cơ bản"
 language: vi
 audience: "베트남 중고등학생과 대학 초년생 약 20명. 프로그래밍은 처음이고 영어는 서툴다. 배우고 싶어 하지만 설명을 따라가기 어려워하는 학생이 섞여 있다. 학교 컴퓨터실의 Windows PC, 설치형 VS Code, 한국인 강사 1명."
 project:
   title: "Trang web quán cà phê của bạn"
-  about: "학생이 자기 카페 이름을 정하고, 레슨마다 한 부분씩 더해 소개 사이트를 완성한다. 레슨 1에서는 가게 이름, 소개 문장, 메뉴 목록까지 만든다."
+  about: "학생이 자기 카페 이름을 정하고, 레슨마다 한 부분씩 더해 소개 사이트를 완성한다. 레슨 1에서는 가게 이름, 소개 문장, 메뉴 목록까지 만든다. 레슨 2에서는 탭 이름(title)과 가게 사진을 더한다."
 lessons:
   - 01-first-page
+  - 02-structure-and-images

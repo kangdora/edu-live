@@ -1,0 +1,4 @@
+kind: theory
+title: "Thêm ảnh vào trang"
+introduces: [attribute, image]   # 핵심은 attribute, image(img)는 그걸 보여 주는 첫 요소
+uses: [element, page structure]

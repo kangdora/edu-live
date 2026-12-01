@@ -1,0 +1,9 @@
+kind: closed
+title: "Ảnh của quán"
+uses: [element, attribute, image]
+entry: index.html
+files: [index.html, images/cafe.svg]
+carry: previous
+ai:
+  objectives: "img와 src, alt 속성으로 가게 사진을 넣는다. 속성은 여는 태그 안에 이름=\"값\"으로 쓴다는 것, src는 실제 파일 위치(폴더/파일 이름)와 한 글자까지 같아야 한다는 것을 연습"
+  spoilers: [src]   # task.md는 img, alt, 파일 위치만 말한다. src는 L1에서 말하면 고칠 곳을 바로 알려 준다

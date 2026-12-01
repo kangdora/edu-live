@@ -1,0 +1,39 @@
+- when:
+    failing: [title_in_head]
+  mistakes:
+    - text: "title 줄을 통째로 지웠다 → 탭에 가게 이름 대신 파일 이름이 보인다"
+      apply:
+        - { file: index.html, find: "<title>Quán Cà Phê Phố Cổ</title>", replace: "" }
+    - text: "title을 head에서 body로 옮겼다(h1 위에 씀) → 화면은 그대로 보이지만 페이지 정보가 body에 들어가 있다"
+      apply:
+        - { file: index.html, find: "<title>Quán Cà Phê Phố Cổ</title>", replace: "" }
+        - { file: index.html, find: "<h1>", replace: "<title>Quán Cà Phê Phố Cổ</title>\n  <h1>" }
+  l1: "Tên trang là thông tin về trang, nên nó có chỗ riêng ở đầu file index.html. Hãy tìm phần head và phần body trong file. Tên trang của bạn đang nằm ở đâu: trong phần head, trong phần body, hay đã bị xóa mất?"
+  l2: |
+    Tên trang là phần tử title. Nó phải nằm trong phần head, vì phần head chứa thông tin về trang, còn phần body chứa những gì hiện trên trang. Hãy viết nó ngay dưới dòng meta, trước thẻ đóng của phần head:
+    ```html
+    <___>Tên quán của bạn</___>
+    ```
+  l3:
+    file: index.html
+    at: "<meta charset=\"UTF-8\">"
+    code: |
+      <title>{{tên quán của bạn}}</title>
+
+- when:
+    failing: [title_is_cafe_name]
+  mistakes:
+    - text: "title을 그대로 두었다(Quán cà phê) → 탭 이름이 가게 이름과 다르다"
+      apply:
+        - { file: index.html, find: "<title>Quán Cà Phê Phố Cổ</title>", replace: "<title>Quán cà phê</title>" }
+    - text: "입력기를 영어(E) 모드로 둔 채 title을 쳐서 성조 기호가 빠졌다(Quan Ca Phe Pho Co) → 탭 이름과 h1의 글자가 다르다"
+      apply:
+        - { file: index.html, find: "<title>Quán Cà Phê Phố Cổ</title>", replace: "<title>Quan Ca Phe Pho Co</title>" }
+    - text: "title 안에 h1 태그까지 넣었다(<title><h1>…</h1></title>) → 탭에 <h1> 글자가 그대로 보인다"
+      apply:
+        - { file: index.html, find: "<title>Quán Cà Phê Phố Cổ</title>", replace: "<title><h1>Quán Cà Phê Phố Cổ</h1></title>" }
+    - text: "가게 이름을 title로 옮기면서 body의 h1을 지웠다 → 탭에는 이름이 보이지만 화면에서 가게 이름이 사라진다"
+      apply:
+        - { file: index.html, find: "<h1>Quán Cà Phê Phố Cổ</h1>", replace: "" }
+  l1: "Hãy so sánh tên trang ở phần head với tên quán ở tiêu đề lớn trên trang, từng chữ một, kể cả dấu và chữ hoa. Chữ nào đang khác nhau? Nếu tên quán không còn hiện trong phần xem trước, hãy xem lại phần “Thử viết tên quán vào head” ở bài “Cấu trúc trang”."
+  l2: "Tên trang phải viết giống hệt tên quán trong phần tử h1: cùng chữ, cùng dấu, cùng chữ hoa. Cách dễ nhất là sao chép tên quán từ dòng h1 rồi dán vào giữa thẻ mở và thẻ đóng của title. Bên trong title chỉ có chữ, không có thẻ nào khác. Tên quán cũng phải còn ở h1 trong phần body, để người xem vẫn thấy nó trên trang."
