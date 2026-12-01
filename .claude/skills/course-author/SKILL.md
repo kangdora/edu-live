@@ -39,7 +39,7 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 ### 3.1 공통 전제조건
 
 1. `references/format.md`를 읽는다.
-2. 강의 팩의 현재 상태를 읽는다. `course.yaml`(특히 `outline`), `glossary.yaml`, 모든 `lesson.yaml`, 앞 레슨들의 `instructor.md`에 있는 "다음으로 미룬 것" 절, 그리고 대상 앞에 오는 항목들이다. 여기서 세 가지를 구한다(정의는 `references/format.md` 1.3절).
+2. 강의 팩의 현재 상태를 읽는다. `course.yaml`(특히 `outline`), `glossary.yaml`, 모든 `lesson.yaml`, 앞 레슨들의 `instructor.md`에 있는 "다음으로 미룬 것"과 "다음 작성자에게" 절, 그리고 대상 앞에 오는 항목들이다. 여기서 세 가지를 구한다(정의는 `references/format.md` 1.3절).
    - **L(t):** 항목 t 앞에서 이미 배운 개념의 집합
    - **P(t):** t 앞의 마지막 실습 과제의 `solution/`, 즉 프로젝트가 지금 어디까지 왔는지
    - **미룬 것:** 앞에서 학생에게 "나중에 배운다"고 한 것. 학생에게 한 약속이므로 갚을 때까지 남아 있다
@@ -50,7 +50,7 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 | 연산 | 입력 | 산출 | 사용자 확인 |
 |---|---|---|---|
 | `plan-course` | 주제나 커리큘럼, 수업 일수와 하루 시간, 학생 | `course.yaml`(레슨 계획은 `outline`에), `glossary.yaml` 초안 | `outline` |
-| `write-lesson` | 레슨의 주제나 목표. 없으면 `outline`의 다음 레슨, 그것도 없으면 미룬 것과 프로젝트 흐름에서 정한다 | `lesson.yaml`, `instructor.md`, 항목들, 퀴즈, 용어집 추가분, `outline`과 `lessons` 갱신 | 레슨 계획 |
+| `write-lesson` | 레슨의 주제나 목표. 없으면 `outline`의 다음 레슨, 그것도 없으면 미룬 것과 프로젝트 흐름에서 정한다 | `lesson.yaml`, `instructor.md`, 항목들, 퀴즈, 용어집 추가분, `lessons`, `project.about`, `version` 갱신(`outline`이 있으면 그것도) | 레슨 계획 |
 | `write-item` | 종류(`theory`, `closed`, `open`, `choice`), 가르칠 것, 위치 | 항목 폴더 하나, `lesson.yaml` 갱신 | 없음 |
 | `write-poll` | 확인할 개념, 띄울 위치 | `polls/<id>.yaml`, `lesson.yaml` 갱신 | 없음 |
 | `revise` | 대상과 이유(사용자의 말이나 수업 신호 CSV) | 고친 파일, `version` 올림, 변경 요약 | `live` 강의에서 ID를 바꿔야 할 때 |
@@ -72,6 +72,8 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 
 - 소비자: 모두.
 - 반드시: `id`, `version`, `status`, `title`, `language`, `audience`, `project`, `lessons`. 강의 전체를 계획했으면 `outline`.
+- 레슨을 더하면 `lessons`에 넣고, `project.about`에 그 레슨이 더하는 것을 한 문장 덧붙이고, `version`의 minor를 올린다.
+- `outline`은 `plan-course`만 만든다. 만들 때는 이미 쓴 레슨도 모두 넣는다. 없는데 `write-lesson`을 하면 새로 만들지 않는다.
 - `version`은 서버의 강의 팩과 학생 팩이 같은지 비교하는 데 쓰인다. 고치면 `references/format.md` 2절의 규칙대로 올린다.
 
 ### 4.2 용어집 `glossary.yaml`
@@ -80,6 +82,7 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 - 반드시 싣는 것: (가) 모든 개념(`introduces`, `uses`의 값). (나) 학생이 화면이나 파일에서 찾거나 다뤄야 하는 것의 이름(파일, 폴더, 탭, 미리보기, 콘솔, 주석, 입력기). (다) 학생 언어로 옮기는 방법이 둘 이상이라 하나로 정해야 하는 말.
 - 싣지 않는 것: 일상어. "글자", "줄", "버튼"처럼 위 세 가지에 들지 않는 말.
 - 하지 않음: 같은 대상을 두 가지 표현으로 싣는 것.
+- 고치기: 이미 실은 항목의 `note`는 새 레슨을 쓰면서 넓히거나 보탤 수 있다. `text`를 바꾸는 건 `revise`이고, 그 표현을 쓴 학생 글을 모두 같이 고친다.
 - 이유: AI 튜터가 같은 용어집으로 말한다. 강의와 AI가 다른 말을 쓰면 학생은 둘을 다른 것으로 알아듣는다.
 
 ### 4.3 레슨 `lesson.yaml`
@@ -92,7 +95,8 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 
 - 소비자: 강사. 학생 언어를 다 읽지 못할 수 있다.
 - 반드시: 흐름과 시간, 항목별 요약(학생이 무엇을 읽는지, 테스트가 무엇을 보는지), 시연할 것, 자주 막히는 곳(증상, 원인, 해 줄 말), 퀴즈 시점, 다음으로 미룬 것. 작성자 언어로 쓴다.
-- 이유: 강사가 학생 언어 원문을 읽지 않고도 수업을 이끌 수 있어야 한다. "다음으로 미룬 것"은 다음 레슨을 쓰는 사람(이 스킬)이 읽는 인수인계다.
+- 선택: 다음 작성자에게. 학생에게 한 약속은 아니지만 다음 레슨을 쓸 때 지켜야 할 설계 결정(예: CSS는 아직 `style` 요소에만 쓴다).
+- 이유: 강사가 학생 언어 원문을 읽지 않고도 수업을 이끌 수 있어야 한다. "다음으로 미룬 것"과 "다음 작성자에게"는 다음 레슨을 쓰는 사람(이 스킬)이 읽는 인수인계다. 앞쪽은 학생과의 약속만, 뒤쪽은 그 밖의 결정을 적는다.
 
 ### 4.5 이론 항목 (`theory`)
 
@@ -157,7 +161,7 @@ description: edu-live 강의 팩(courses/ 아래)을 계획하고, 쓰고, 고�
 
 ## 7. 절차
 
-- **`write-lesson`:** 계획 표(`references/pedagogy.md` 1.1절: 항목마다 `introduces`, `uses`, 프로젝트에 더할 것, 새 용어의 학생 언어 표현)를 먼저 짠다 → 사용자 확인(§3.2) → 새 용어를 용어집에 먼저 넣는다 → 항목을 순서대로 `write-item` → 퀴즈 → 강사 노트 → `outline`, `lessons` 갱신 → 검사(§8). 용어를 먼저 정하는 이유: 학생 글을 쓰기 시작한 뒤에 표현을 바꾸면 I9가 여기저기서 깨진다.
+- **`write-lesson`:** 계획 표(`references/pedagogy.md` 1.1절: 항목마다 `introduces`, `uses`, 프로젝트에 더할 것, 새 용어의 학생 언어 표현)를 먼저 짠다 → 사용자 확인(§3.2) → 새 용어를 용어집에 먼저 넣는다 → 항목을 순서대로 `write-item` → 퀴즈 → 강사 노트 → `lessons`, `project.about`, `version` 갱신(`outline`이 있으면 그것도) → 검사(§8). 용어를 먼저 정하는 이유: 학생 글을 쓰기 시작한 뒤에 표현을 바꾸면 I9가 여기저기서 깨진다.
 - **`write-item`, 실습:** 정답 → 테스트 → 시작 파일 → 설명 → 힌트 가이드 → `task.yaml` 순서로 쓴다. 정답이 있어야 테스트가 무엇을 볼지 정해지고, 테스트가 정해져야 설명의 요구사항과 힌트가 같은 말을 쓰게 된다.
 - **`write-item`, 이론:** `introduces`를 정하고 `references/pedagogy.md` 2절의 흐름대로 쓴다.
 - **`revise`:** 수업 신호를 읽는 법은 `references/pedagogy.md` 6절에 있다. 고친 뒤에는 `version`을 올리고, 강사 노트의 해당 요약도 같이 고친다.
