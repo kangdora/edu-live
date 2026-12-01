@@ -64,6 +64,21 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+CSS_DECL = re.compile(r"^[a-z-]+ ?: ?[^;{}:]+;$", re.I)
+
+
+def answer_line(n):
+    """format.md 1.3: a normalized solution line counts if it is long enough or is one CSS declaration."""
+    return len(n) >= 12 or bool(CSS_DECL.match(n))
+
+
+def leaks(s, text):
+    """Does solution-only line s appear in normalized text? A match starting mid-word does not count."""
+    if not re.match(r"[\w-]", s):
+        return s in text
+    return re.search(r"(?<![\w-])" + re.escape(s), text) is not None
+
+
 def student_text(where, field, value):
     """I10: student-facing text must not contain Hangul."""
     if isinstance(value, str) and HANGUL.search(value):
@@ -206,7 +221,7 @@ def main(root):
         for tid, md in theory_texts:
             nmd = norm(md)
             for s, ex in lesson_sol_only.items():
-                if s in nmd:
+                if leaks(s, nmd):
                     err("I7", tid, f"contains a solution-only line of {ex}: {s!r}")
 
         if not 3 <= len(lesson_new) <= 6:
@@ -293,7 +308,7 @@ def check_exercise(td, tid, task, heads, prev_ex):
     for f in files:
         so = read_text(td / "solution" / f)
         if so is not None:
-            sol_only |= {norm(l) for l in so.splitlines() if len(norm(l)) >= 12}
+            sol_only |= {norm(l) for l in so.splitlines() if answer_line(norm(l))}
     sol_only -= start_norm
 
     # tests
@@ -334,7 +349,7 @@ def check_exercise(td, tid, task, heads, prev_ex):
             err("schema", tid, f"missing '## {heads['expected']}'")
         nmd = norm(md)
         for s in sol_only:
-            if s in nmd:
+            if leaks(s, nmd):
                 err("I7", tid, f"task.md contains a solution-only line: {s!r}")
 
     # hints
@@ -374,7 +389,7 @@ def check_exercise(td, tid, task, heads, prev_ex):
         for text, name in ((l1, "l1"), (l2, "l2")):
             nt = norm(text)
             for s in sol_only:
-                if s in nt:
+                if leaks(s, nt):
                     err("I7", rw, f"{name} contains a solution-only line: {s!r}")
         l3 = rule.get("l3")
         if l3:
