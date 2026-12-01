@@ -166,14 +166,7 @@ def main(root):
         for g in goals:
             student_text(lesson_dir, "goal", g)
         items = lesson.get("items") or []
-        for p in lesson.get("polls") or []:
-            if not isinstance(p, dict) or "id" not in p or "after" not in p:
-                err("schema", lesson_dir, f"polls entry needs id and after: {p}")
-                continue
-            used_polls.add(p["id"])
-            if p["after"] not in items:
-                err("schema", lesson_dir, f"poll {p['id']}: after {p['after']!r} is not an item of this lesson")
-            check_poll(root, p["id"])
+        learned_at = {}  # item -> concepts learned up to and including it (for poll uses)
         lesson_new = []
         theory_texts = []  # (item id, task.md) for the I7 cross-check below
         lesson_sol_only = {}  # solution-only line -> exercise id
@@ -218,6 +211,16 @@ def main(root):
                     lesson_sol_only[s] = tid
                 prev_ex = (tid, td, task)
             learned |= set(intro)
+            learned_at[item] = set(learned)
+
+        for p in lesson.get("polls") or []:
+            if not isinstance(p, dict) or "id" not in p or "after" not in p:
+                err("schema", lesson_dir, f"polls entry needs id and after: {p}")
+                continue
+            used_polls.add(p["id"])
+            if p["after"] not in items:
+                err("schema", lesson_dir, f"poll {p['id']}: after {p['after']!r} is not an item of this lesson")
+            check_poll(root, p["id"], learned_at.get(p["after"]), terms)
 
         # I7: a theory example must not be a ready-made answer for an exercise in the same lesson
         for tid, md in theory_texts:
@@ -236,11 +239,22 @@ def main(root):
                 warn("schema", f"polls/{p.name}", "not referenced by any lesson")
 
 
-def check_poll(root, pid):
+def check_poll(root, pid, learned, terms):
     where = f"polls/{pid}"
     p = load_yaml(root / "polls" / f"{pid}.yaml", where)
     if not p:
         return
+    uses = p.get("uses")
+    if not uses:
+        err("schema", where, "needs uses")
+    else:
+        for c in uses:
+            if c not in terms:
+                err("I9", where, f"concept {c!r} not in glossary")
+        if learned is not None:
+            missing = [c for c in uses if c not in learned]
+            if missing:
+                err("I1", where, f"asks about concepts not learned by its 'after' item: {missing}")
     if p.get("id") != pid:
         err("schema", where, "id must match file name")
     opts = p.get("options") or []
@@ -446,6 +460,8 @@ def check_exercise(td, tid, task, heads, prev_ex, theory_titles=frozenset()):
             pid, pdir, ptask = prev_ex
             for f in ptask.get("files") or []:
                 a, b = pdir / "solution" / f, td / "start" / f
+                if f not in files:
+                    err("I8", tid, f"files must include {f!r} (previous exercise {pid} has it)")
                 if not b.exists():
                     err("I8", tid, f"start/{f} missing (previous exercise {pid} has it)")
                 elif a.exists() and a.read_bytes() != b.read_bytes():
