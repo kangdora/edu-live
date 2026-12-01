@@ -1,6 +1,8 @@
 // Builds the HTML document an iframe renders: the student's files (or a task.md preview block) with linked
 // CSS, scripts and images inlined, plus the runner script (DESIGN v0.1 10.2, v0.2 6.4).
 import * as path from 'path';
+import { guardLoops } from './loopguard';
+import { T } from './ui-text';
 
 export type Files = Map<string, Buffer>;
 
@@ -16,6 +18,8 @@ export interface RunnerConfig {
   mode: 'preview' | 'check';
   timeoutMs?: number;
   perTestMs?: number;
+  /** shown when the loop guard stops a loop; {line} is filled in */
+  loopMessage?: string;
 }
 
 export interface Built {
@@ -78,10 +82,25 @@ function injectLate(html: string, snippet: string): string {
 
 export const TEST_PARAMS = ['test', 'expect', '$', '$$', 'exists', 'count', 'text', 'attr', 'css', 'rect', 'click', 'input', 'waitFor', 'fn', 'logs'];
 
+/** Adds the loop guard to every classic inline script. Runs after inlining, before the runner goes in. */
+function guardScripts(html: string): string {
+  return html.replace(/(<script\b([^>]*)>)([\s\S]*?)(<\/script\s*>)/gi, (all, open: string, attrs: string, body: string, close: string) => {
+    if (/\bsrc\s*=/i.test(attrs)) return all;
+    const type = attrs.match(/\btype\s*=\s*["']?([^"'\s>]+)/i)?.[1]?.toLowerCase();
+    if (type && !/javascript|ecmascript/.test(type)) return all; // modules, templates, JSON: left alone
+    return open + guardLoops(body).code + close;
+  });
+}
+
 function withRunner(html: string, runnerSrc: string, cfg: RunnerConfig, testsSrc?: string): string {
-  html = injectEarly(html, `<script>${scriptSafe(runnerSrc)}\n__eduLive.init(${JSON.stringify(cfg)});</script>`);
+  html = guardScripts(html);
+  const full = { loopMessage: T.loopTooLong, ...cfg };
+  html = injectEarly(html, `<script>${scriptSafe(runnerSrc)}
+__eduLive.init(${JSON.stringify(full)});</script>`);
   if (cfg.mode === 'check' && testsSrc !== undefined) {
-    html = injectLate(html, `<script>__eduLive.register(function (${TEST_PARAMS.join(', ')}) {\n${scriptSafe(testsSrc)}\n});</script>`);
+    html = injectLate(html, `<script>__eduLive.register(function (${TEST_PARAMS.join(', ')}) {
+${scriptSafe(testsSrc)}
+});</script>`);
   }
   return html;
 }

@@ -4,10 +4,12 @@
 /* eslint-disable no-var */
 var __eduLive = (function () {
   'use strict';
-  var cfg = { runId: '', mode: 'preview', timeoutMs: 3000, perTestMs: 1000 };
+  var cfg = { runId: '', mode: 'preview', timeoutMs: 3000, perTestMs: 1000, loopMessage: 'Loop ran too long (line {line})' };
   var logs = [];
   var errors = [];
   var registered = null;
+  var loopCount = {};
+  var loopStart = {};
   var origConsole = {};
 
   function post(msg) {
@@ -208,5 +210,14 @@ var __eduLive = (function () {
       else window.addEventListener('load', onLoad);
     },
     register: function (fn) { registered = fn; },
+    // Loop guard (src/loopguard.ts): e() before a loop starts, g() at the top of every pass.
+    e: function (id) { loopCount[id] = 0; loopStart[id] = Date.now(); },
+    g: function (id, line) {
+      var n = ++loopCount[id];
+      if (n > 100000 || (n % 1000 === 0 && Date.now() - loopStart[id] > 1000)) {
+        loopCount[id] = 0;
+        throw new Error(cfg.loopMessage.replace('{line}', line));
+      }
+    },
   };
 })();
