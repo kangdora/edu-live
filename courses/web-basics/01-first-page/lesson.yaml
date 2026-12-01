@@ -1,0 +1,12 @@
+title: "Trang web đầu tiên"
+goals:
+  - "Viết một phần tử HTML có thẻ mở và thẻ đóng"
+  - "Dùng tiêu đề và đoạn văn để giới thiệu quán của bạn"
+  - "Tạo danh sách các món trong thực đơn"
+items:
+  - 01-what-is-html
+  - 02-cafe-name
+  - 03-lists
+  - 04-menu
+polls:
+  - { id: html-tag-1, after: 02-cafe-name }

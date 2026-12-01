@@ -1,0 +1,4 @@
+kind: theory
+title: "Danh sách"
+introduces: [list]
+uses: [element]

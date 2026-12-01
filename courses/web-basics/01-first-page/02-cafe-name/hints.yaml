@@ -1,0 +1,58 @@
+- when:
+    failing: [has_one_h1, h1_not_empty]
+  mistakes:
+    - text: "가게 이름을 <title> 안에만 썼다 → 브라우저 탭에만 보이고 미리보기 화면에는 안 보인다"
+      apply:
+        - { file: index.html, find: "<h1>Quán Cà Phê Phố Cổ</h1>", replace: "" }
+    - text: "h1 없이 이름만 적었다 → 이름이 작은 보통 글씨로 보인다"
+      apply:
+        - { file: index.html, find: "<h1>Quán Cà Phê Phố Cổ</h1>", replace: "Quán Cà Phê Phố Cổ" }
+    - text: "<h1></h1>만 쓰고 안에 이름을 안 넣었다 → 화면에 아무것도 안 보인다"
+      apply:
+        - { file: index.html, find: "<h1>Quán Cà Phê Phố Cổ</h1>", replace: "<h1></h1>" }
+    - text: "소개 문장에도 h1을 써서 h1이 두 개다 → 두 줄 다 크고 굵다"
+      apply:
+        - { file: index.html, find: "<p>Cà phê trứng ngon nhất phố cổ.</p>", replace: "<h1>Cà phê trứng ngon nhất phố cổ.</h1>" }
+    - text: "</h1> 대신 <h1>을 한 번 더 썼다(슬래시 빠짐) → h1이 두 개가 되고 소개 문장도 크고 굵다"
+      apply:
+        - { file: index.html, find: "</h1>", replace: "<h1>" }
+  l1: "Hãy nhìn phần xem trước. Có đúng một dòng to và đậm là tên quán không? Nếu không thấy dòng nào, hãy kiểm tra bạn đã viết tên quán ở đâu: ở chỗ có dòng chú thích trong phần body, hay ở chỗ khác? Nếu có hai dòng to, dòng nào không nên là tiêu đề?"
+  l2: |
+    Tên quán cần nằm trong đúng một phần tử tiêu đề lớn h1, đặt ở chỗ có dòng chú thích. Tiêu đề phải được đóng lại bằng thẻ đóng có dấu /. Câu giới thiệu không dùng h1.
+    ```html
+    <___>Tên quán của bạn</___>
+    ```
+  l3:
+    file: index.html
+    at: "<!-- Viết tên quán"
+    code: |
+      <h1>{{tên quán của bạn}}</h1>
+
+- when:
+    failing: [has_p]
+  mistakes:
+    - text: "소개 문장을 p 없이 그냥 적었다 → 화면에는 보이지만 문단 요소가 없어서 실패"
+      apply:
+        - { file: index.html, find: "<p>Cà phê trứng ngon nhất phố cổ.</p>", replace: "Cà phê trứng ngon nhất phố cổ." }
+    - text: "<p></p> 안에 글을 안 넣었다"
+      apply:
+        - { file: index.html, find: "<p>Cà phê trứng ngon nhất phố cổ.</p>", replace: "<p></p>" }
+  l1: "Ngoài tên quán, trang cần thêm một câu giới thiệu quán. Câu đó đã hiện ra trong phần xem trước chưa? Nếu đã hiện, hãy nghĩ xem nó đang nằm trong loại phần tử nào."
+  l2: |
+    Câu giới thiệu cần nằm trong một phần tử đoạn văn p, đặt ngay dưới tiêu đề:
+    ```html
+    <___>Câu giới thiệu về quán</___>
+    ```
+
+- when:
+    failing: [p_outside_h1]
+  mistakes:
+    - text: "</h1>을 빠뜨려서 p가 h1 안으로 들어갔다 → 소개 문장도 제목처럼 크고 굵게 보인다"
+      apply:
+        - { file: index.html, find: "</h1>", replace: "" }
+  l1: "Câu giới thiệu có đang to và đậm giống tên quán không? Nếu có, trình duyệt đang nghĩ tiêu đề kết thúc ở đâu? Hãy xem lại phần “Thử quên thẻ đóng” ở bài trước."
+  l2: |
+    Tiêu đề cần một thẻ đóng để trình duyệt biết nó kết thúc ở đâu. Thẻ đóng giống thẻ mở nhưng có thêm dấu / trước tên thẻ. Hãy thêm nó ngay sau tên quán:
+    ```html
+    <h1>Tên quán của bạn___
+    ```

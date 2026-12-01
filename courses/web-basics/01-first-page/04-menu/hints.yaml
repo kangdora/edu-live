@@ -1,0 +1,38 @@
+- when:
+    failing: [has_ul, three_items]
+  mistakes:
+    - text: "ul 없이 li만 썼다 → 점은 보일 수 있지만 들여쓰기가 없고, 목록 요소가 없어서 실패"
+      apply:
+        - { file: index.html, find: "<ul>", replace: "" }
+        - { file: index.html, find: "</ul>", replace: "" }
+    - text: "li를 두 개만 썼다"
+      apply:
+        - { file: index.html, find: "<li>Bánh flan</li>", replace: "" }
+    - "메뉴를 p 여러 개로 썼다 → 점 없이 줄만 바뀐다"
+    - "ul 안에 li 없이 글자만 썼다 → 메뉴가 한 줄에 다 붙어 보인다"
+  l1: "Hãy so sánh phần xem trước với ví dụ trong bài “Danh sách”. Các món của bạn có nằm trên từng dòng, có dấu chấm ở đầu như ví dụ không? Bạn đã viết bao nhiêu món?"
+  l2: |
+    Thực đơn cần một phần tử ul bao bên ngoài, và mỗi món là một phần tử li nằm bên trong. Viết bên dưới câu giới thiệu, ít nhất 3 món:
+    ```html
+    <___>
+      <___>Tên món</___>
+    </___>
+    ```
+  l3:
+    file: index.html
+    at: "</p>"
+    code: |
+      <ul>
+        <li>{{món thứ nhất}}</li>
+        <li>{{món thứ hai}}</li>
+        <li>{{món thứ ba}}</li>
+      </ul>
+
+- when:
+    failing: [items_not_empty]
+  mistakes:
+    - text: "<li></li>만 쓰고 이름을 안 넣었다 → 점만 있고 글자가 없는 줄이 보인다"
+      apply:
+        - { file: index.html, find: "<li>Bánh flan</li>", replace: "<li></li>" }
+  l1: "Nhìn phần xem trước: có dòng nào chỉ có dấu chấm mà không có chữ bên cạnh không?"
+  l2: "Mỗi phần tử li cần có tên món ở giữa thẻ mở và thẻ đóng. Hãy tìm dòng li đang trống và viết tên một món vào giữa hai thẻ."
