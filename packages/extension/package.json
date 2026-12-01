@@ -54,6 +54,10 @@
         "command": "eduLive.reload",
         "title": "edu-live: Tải lại khóa học",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "eduLive.resetAll",
+        "title": "edu-live: Reset all progress and work files"
       }
     ],
     "menus": {
@@ -62,6 +66,11 @@
           "command": "eduLive.reload",
           "when": "view == eduLive.course",
           "group": "navigation"
+        },
+        {
+          "command": "eduLive.resetAll",
+          "when": "view == eduLive.course",
+          "group": "9_reset"
         }
       ],
       "view/item/context": [

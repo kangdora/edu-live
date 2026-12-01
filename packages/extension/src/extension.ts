@@ -233,6 +233,18 @@ class Controller {
     await this.open(item.id);
   }
 
+  /** Starts the whole course over: progress and every work file. For demos and for reusing a classroom PC. */
+  async resetAll(): Promise<void> {
+    if (!this.progress) return;
+    const ok = await vscode.window.showWarningMessage(T.resetAllConfirm, { modal: true }, T.resetAll);
+    if (ok !== T.resetAll) return;
+    await this.closeTabs((p) => this.work.inWork(p), true);
+    this.panel.dispose();
+    this.current = undefined;
+    this.work.clearAll();
+    this.progress.clear();
+  }
+
   /**
    * Closes editor tabs whose file matches. Tabs with unsaved changes stay, unless `discard`: then their
    * changes are reverted first, so closing does not ask to save (tabGroups.close has no "don't save").
@@ -311,6 +323,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('eduLive.resetTask', (node?: { item?: Item } | string) =>
       c.reset(typeof node === 'string' ? node : node?.item?.id)),
     vscode.commands.registerCommand('eduLive.reload', () => c.reload()),
+    vscode.commands.registerCommand('eduLive.resetAll', () => c.resetAll()),
     vscode.workspace.onDidChangeTextDocument((e) => c.schedulePreview(e.document.uri.fsPath)),
     vscode.workspace.onDidSaveTextDocument((d) => c.schedulePreview(d.uri.fsPath)),
     vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('eduLive.coursePath')) c.load(); }),

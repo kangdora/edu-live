@@ -59,6 +59,15 @@ export class ProgressStore {
     return next;
   }
 
+  /** Forgets every item of this course (demo and instructor use). */
+  clear(): void {
+    this.data = {};
+    const all = this.memento.get<Record<string, Record<string, ItemProgress>>>(KEY) ?? {};
+    delete all[this.courseId];
+    void this.memento.update(KEY, all);
+    for (const l of this.listeners) l();
+  }
+
   onChange(l: () => void): void {
     this.listeners.push(l);
   }

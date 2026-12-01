@@ -40,6 +40,11 @@ export class Work {
     return true;
   }
 
+  /** Removes the whole work/ folder of the workspace. */
+  clearAll(): void {
+    fs.rmSync(path.join(this.workspace, 'work'), { recursive: true, force: true });
+  }
+
   /** Removes the work folder; the next prepare() creates it again. */
   clear(item: Item): void {
     fs.rmSync(this.dir(item), { recursive: true, force: true });
