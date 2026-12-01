@@ -143,6 +143,7 @@ def main(root):
 
     learned = set()
     prev_ex = None  # (item_id, item_dir, task)
+    theory_titles = set()  # '## ' titles of theory items so far; l1 may quote them (hints.md 3)
     used_polls = set()
 
     for lesson_dir in course.get("lessons", []):
@@ -209,10 +210,11 @@ def main(root):
                 md = check_theory(td, tid, heads)
                 if md:
                     theory_texts.append((tid, md))
+                    theory_titles |= {t for t, _ in sections(md)}
             elif kind == "choice":
                 check_choice(task, tid)
             else:
-                for s in check_exercise(td, tid, task, heads, prev_ex):
+                for s in check_exercise(td, tid, task, heads, prev_ex, theory_titles):
                     lesson_sol_only[s] = tid
                 prev_ex = (tid, td, task)
             learned |= set(intro)
@@ -286,7 +288,20 @@ def check_choice(task, tid):
         student_text(tid, "option", o)
 
 
-def check_exercise(td, tid, task, heads, prev_ex):
+def visible_md(md):
+    """task.md as the student sees it: an `html result` block shows only its rendering, not its code."""
+    return re.sub(r"```html result\n.*?```", "", md, flags=re.S)
+
+
+def unquote_titles(text, titles):
+    """Drop quoted theory section titles from l1 before the spoiler check (hints.md 3)."""
+    for t in titles:
+        for q in (f"“{t}”", f'"{t}"'):
+            text = text.replace(q, "")
+    return text
+
+
+def check_exercise(td, tid, task, heads, prev_ex, theory_titles=frozenset()):
     files = task.get("files") or []
     if task.get("entry") not in files:
         err("schema", tid, "entry must be in files")
@@ -351,6 +366,10 @@ def check_exercise(td, tid, task, heads, prev_ex):
         for s in sol_only:
             if leaks(s, nmd):
                 err("I7", tid, f"task.md contains a solution-only line: {s!r}")
+        seen = visible_md(md)
+        for s in spoilers:
+            if word_in(str(s), seen):
+                warn("I7", tid, f"spoiler {s!r} already appears in task.md (students see it; hints.md 6)")
 
     # hints
     hints = load_yaml(td / "hints.yaml", tid) or []
@@ -377,8 +396,9 @@ def check_exercise(td, tid, task, heads, prev_ex):
         student_text(rw, "l2", l2)
         if TAG.search(l1) or "```" in l1 or "`" in l1:
             err("I7", rw, "l1 contains code or a tag")
+        l1_free = unquote_titles(l1, theory_titles)
         for s in spoilers:
-            if word_in(str(s), l1):
+            if word_in(str(s), l1_free):
                 err("I7", rw, f"l1 contains spoiler {s!r}")
         for code in re.findall(r"```[^\n]*\n(.*?)```", l2, re.S):
             lines = [x for x in code.splitlines() if x.strip()]
