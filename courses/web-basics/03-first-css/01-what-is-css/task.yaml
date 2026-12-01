@@ -1,0 +1,4 @@
+kind: theory
+title: "CSS là gì?"
+introduces: [CSS rule, style element, text color]   # 핵심은 CSS rule(bộ chọn, property, giá trị), style element는 규칙을 담는 자리, text color(color)는 그걸 보여 주는 첫 property
+uses: [page structure, heading, paragraph]

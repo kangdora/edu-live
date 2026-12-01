@@ -1,0 +1,71 @@
+- when:
+    failing: [css_not_on_page]
+  mistakes:
+    - text: "새 규칙(body)을 </style> 아래에 썼다 → 'body { … }' 글자가 페이지 맨 위에 그대로 보이고, 배경은 흰색 그대로다"
+      apply:
+        - { file: index.html, find: "    body {\n      background-color: oldlace;\n    }\n", replace: "" }
+        - { file: index.html, find: "  </style>\n", replace: "  </style>\n  body {\n    background-color: oldlace;\n  }\n" }
+  l1: "Hãy nhìn phần xem trước. Ở đầu trang có những dòng mã CSS hiện ra như chữ bình thường không? Nếu có, hãy tìm quy tắc mới của bạn trong file index.html: nó đang nằm ở đâu so với thẻ đóng của phần tử style?"
+  l2: |
+    Mọi quy tắc CSS phải nằm giữa thẻ mở và thẻ đóng của phần tử style. Quy tắc nằm bên dưới thẻ đóng chỉ là chữ bình thường, nên hiện ra trên trang. Hãy chuyển quy tắc mới lên phía trên thẻ đóng của phần tử style:
+    ```html
+      quy tắc cho tên quán
+      quy tắc mới của bạn
+    </___>
+    ```
+
+- when:
+    failing: [page_has_background]
+  mistakes:
+    - text: "body 대신 head에 배경색을 줬다(head를 페이지 위쪽으로 생각했다) → head는 화면에 안 보이므로 아무것도 안 바뀐다"
+      apply:
+        - { file: index.html, find: "body {", replace: "head {" }
+    - text: "body 규칙에 background-color 대신 color를 썼다 → 소개 문장과 메뉴의 글자색만 바뀌고 배경은 흰색 그대로다"
+      apply:
+        - { file: index.html, find: "background-color: oldlace", replace: "color: oldlace" }
+    - text: "background-color를 띄어 썼다(background color) → 그 줄이 무시되어 배경이 흰색 그대로다"
+      apply:
+        - { file: index.html, find: "background-color: oldlace", replace: "background color: oldlace" }
+    - text: "색 이름을 베트남어로 썼다(background-color: vàng nhạt;) → 그 줄이 무시되어 배경이 흰색 그대로다"
+      apply:
+        - { file: index.html, find: "oldlace", replace: "vàng nhạt" }
+    - "입력기를 베트남어(V) 모드로 둔 채 background-color를 쳐서 글자가 바뀌었다 → 그 줄이 무시되어 배경이 흰색 그대로다"
+  l1: "Nền của cả trang trong phần xem trước đã đổi màu chưa, hay vẫn trắng như cũ? Hãy so sánh quy tắc của bạn với ví dụ trong phần “Tô màu nền cho cả trang” ở bài “Màu nền”, từng ký tự một: quy tắc trong ví dụ dành cho phần tử nào, và quy tắc của bạn dành cho phần tử nào?"
+  l2: |
+    Màu nền dùng property background-color: có dấu - ở giữa, không có dấu cách. Muốn tô nền cho cả trang, quy tắc phải dành cho phần body, vì phần body chứa mọi thứ hiện trên trang. Phần head không hiện trên trang, nên tô màu cho nó không thay đổi gì. Viết quy tắc mới trong phần tử style, dùng một tên màu tiếng Anh và gõ bằng chế độ tiếng Anh (E) của bộ gõ:
+    ```css
+    ___ {
+      ___: tên màu;
+    }
+    ```
+  l3:
+    file: index.html
+    at: "<style>"
+    code: |
+      body {
+        background-color: {{tên một màu nhạt bằng tiếng Anh}};
+      }
+
+- when:
+    failing: [name_has_background]
+  mistakes:
+    - text: "h1 규칙에서 color 줄 끝의 ; 를 빠뜨렸다 → color와 background-color 두 줄이 함께 무시되어 가게 이름이 검은 글자, 배경 없음으로 돌아간다"
+      apply:
+        - { file: index.html, find: "color: saddlebrown;", replace: "color: saddlebrown" }
+    - text: "background-color 철자를 틀렸다(backgroud-color) → 그 줄만 무시되어 가게 이름의 글자색은 있지만 배경이 없다"
+      apply:
+        - { file: index.html, find: "background-color: wheat", replace: "backgroud-color: wheat" }
+  l1: "Tên quán đã có một dải nền màu riêng chưa? Nếu tên quán còn trở lại chữ đen, trình duyệt đã bỏ qua cả hai dòng trong quy tắc của tên quán: hãy xem lại phần “Thử quên dấu chấm phẩy” ở bài “Màu nền”. Nếu chữ vẫn có màu mà không có nền, hãy so sánh dòng màu nền của bạn với ví dụ, từng ký tự một."
+  l2: |
+    Trong quy tắc cho h1, mỗi dòng property: giá trị phải kết thúc bằng dấu ;. Nếu dòng color thiếu dấu ;, trình duyệt đọc nó chung với dòng sau và bỏ qua cả hai. Màu nền của tên quán là một dòng nữa trong quy tắc cho h1, với property background-color:
+    ```css
+      color: màu chữ của bạn___
+      ___: màu nền của bạn;
+    ```
+  l3:
+    file: index.html
+    at: "<style>"
+    code: |
+      h1 {
+        background-color: {{tên một màu bằng tiếng Anh}};
+      }

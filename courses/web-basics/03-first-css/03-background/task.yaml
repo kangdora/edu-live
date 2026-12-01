@@ -1,0 +1,4 @@
+kind: theory
+title: "Màu nền"
+introduces: [background color]   # 핵심은 background color(background-color). body 선택자로 페이지 전체, 한 규칙에 여러 줄, ; 빠뜨리기를 같이 보인다
+uses: [CSS rule, style element, text color, page structure]

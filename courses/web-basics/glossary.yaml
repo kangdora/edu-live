@@ -61,7 +61,7 @@
   note: "일반 용어. src의 images/cafe.svg는 images 폴더 안의 cafe.svg"
 - term: value
   text: "giá trị"
-  note: "속성의 값. tên=\"giá trị\"의 따옴표 안. 일반 용어(개념은 attribute)"
+  note: "속성의 값. tên=\"giá trị\"의 따옴표 안. 레슨 3부터는 CSS의 값(color: brown의 brown)도 같은 말로 부른다. 일반 용어(개념은 attribute, CSS rule)"
 - term: code
   text: "mã"
   note: "학생이 쓰는 HTML 글. 'code'라고 하지 않는다. 일반 용어(레슨 1부터 썼다)"
@@ -71,3 +71,22 @@
 - term: input method
   text: "bộ gõ"
   note: "Unikey, EVKey 같은 베트남어 입력기. 코드는 영어(E) 모드, 화면에 보일 글은 베트남어(V) 모드. 일반 용어"
+# 레슨 3
+- term: CSS rule
+  text: "quy tắc CSS"
+  note: "bộ chọn { property: giá trị; } 한 묶음. 선택자, property, 값, { }, :, ; 는 떼어 설명할 수 없어 이 개념에 묶는다. 레슨 3에서는 style 요소 안에만 쓰고, 선택자는 요소 이름(h1, body)만 쓴다"
+- term: selector
+  text: "bộ chọn"
+  note: "규칙 맨 앞의 h1, body처럼 규칙이 어느 요소에 적용될지 고르는 부분. 레슨 3에서는 요소 이름만 다룬다(class, id는 아직). 일반 용어(개념은 CSS rule)"
+- term: CSS property
+  text: "property"
+  note: "color, background-color처럼 무엇을 바꿀지 나타내는 이름. HTML 속성(attribute, thuộc tính)과 헷갈리지 않게 'thuộc tính'이나 'thuộc tính CSS'라고 하지 않고, file처럼 영어 그대로 쓴다. 일반 용어(개념은 CSS rule)"
+- term: style element
+  text: "phần tử style"
+  note: "<style>…</style>. 레슨 3에서는 head 안, title 아래에 두고 CSS 규칙을 담는다. 이 안에 없으면 브라우저가 CSS를 글로 보고 화면에 그대로 보여 준다"
+- term: text color
+  text: "màu chữ"
+  note: "color property. 기본은 검정. 레슨 3에서는 영어 색 이름(brown, red)만 쓴다. 베트남어 색 이름(nâu)은 무시된다. 16진수 색(#...)은 아직 다루지 않는다"
+- term: background color
+  text: "màu nền"
+  note: "background-color property. 기본은 투명이라 흰 종이처럼 보인다. body에 주면 페이지 전체, h1에 주면 제목 줄 전체 너비의 띠가 칠해진다"

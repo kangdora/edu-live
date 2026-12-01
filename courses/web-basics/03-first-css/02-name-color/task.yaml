@@ -1,0 +1,9 @@
+kind: closed
+title: "Màu của tên quán"
+uses: [CSS rule, style element, text color, page structure, heading]
+entry: index.html
+files: [index.html, images/cafe.svg]   # 앞 과제(04-cafe-photo)의 파일을 그대로 이어받는다
+carry: previous
+ai:
+  objectives: "head 안의 style 요소에 h1 규칙을 써서 가게 이름의 글자색을 바꾼다. 규칙의 모양(bộ chọn { property: giá trị; })과, CSS는 틀려도 에러 없이 그 줄이 무시된다는 것을 연습"
+  spoilers: [style]   # task.md는 'phần head'와 CSS까지만 말한다. L1에서 style 요소를 말하면 css_not_on_page의 답이 된다

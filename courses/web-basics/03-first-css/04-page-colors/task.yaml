@@ -1,0 +1,9 @@
+kind: closed
+title: "Màu nền cho trang"
+uses: [CSS rule, style element, text color, background color, page structure, heading]
+entry: index.html
+files: [index.html, images/cafe.svg]
+carry: previous
+ai:
+  objectives: "body 규칙으로 페이지 전체의 배경색을, h1 규칙에 줄을 하나 더해 가게 이름의 배경색을 정한다. 규칙은 style 요소 안에 쓰고, 한 규칙에 여러 줄을 쓸 때 줄마다 ; 로 끝낸다는 것을 연습"
+  spoilers: [background-color, body]   # task.md는 'màu nền'과 phần tử style까지만 말한다. L1에서 property 이름이나 선택자를 말하면 답이 된다

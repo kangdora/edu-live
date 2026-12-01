@@ -1,0 +1,17 @@
+id: css-semicolon-1
+question: |
+  Trong phần xem trước, tên quán trông thế nào?
+  ```css
+  h1 {
+    color: yellow
+    background-color: navy;
+  }
+  ```
+options:
+  - "Chữ vàng trên nền xanh đậm"
+  - "Chữ vàng, không có màu nền"
+  - "Chữ đen, không có màu nền"
+  - "Chữ đen trên nền xanh đậm"
+answer: 2
+explain: "Dòng color thiếu dấu ; nên trình duyệt đọc hai dòng thành một và bỏ qua cả hai. Tên quán giữ màu chữ đen như ban đầu và không có màu nền."
+time_limit_sec: 60

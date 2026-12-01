@@ -1,0 +1,13 @@
+title: "CSS đầu tiên: màu của quán"
+goals:
+  - "Viết quy tắc CSS trong phần tử style để tô màu cho trang"
+  - "Đổi màu chữ và màu nền của tên quán và của cả trang"
+  - "Tìm lỗi khi CSS không có tác dụng: chỗ viết, bộ chọn, property, tên màu, dấu : và ;"
+items:
+  - 01-what-is-css
+  - 02-name-color
+  - 03-background
+  - 04-page-colors
+polls:
+  - { id: css-rule-1, after: 02-name-color }
+  - { id: css-semicolon-1, after: 04-page-colors }

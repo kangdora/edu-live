@@ -1,0 +1,10 @@
+id: css-rule-1
+question: "Trong phần tử style, quy tắc nào làm tên quán (h1) có màu đỏ?"
+options:
+  - "`h1 { color: đỏ; }`"
+  - "`h1 { color: red; }`"
+  - "`h1 { color = red; }`"
+  - "`h1 { color=\"red\" }`"
+answer: 1
+explain: "Trong CSS, property và giá trị cách nhau bằng dấu :, cuối dòng có dấu ;, và tên màu viết bằng tiếng Anh. Trình duyệt không hiểu “đỏ”, nên bỏ qua cả dòng mà không báo lỗi."
+time_limit_sec: 60

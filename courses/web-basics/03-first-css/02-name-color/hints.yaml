@@ -1,0 +1,52 @@
+- when:
+    failing: [css_not_on_page]
+  mistakes:
+    - text: "style 태그 없이 CSS 규칙만 head에 썼다 → 'h1 { color: … }' 글자가 페이지 맨 위에 그대로 보이고, 가게 이름은 검은색 그대로다"
+      apply:
+        - { file: index.html, find: "<style>", replace: "" }
+        - { file: index.html, find: "</style>", replace: "" }
+    - text: "CSS 규칙을 style 없이 body 안, h1 위에 썼다 → 같은 결과. CSS 글이 가게 이름 위에 보인다"
+      apply:
+        - { file: index.html, find: "  <style>\n    h1 {\n      color: saddlebrown;\n    }\n  </style>\n", replace: "" }
+        - { file: index.html, find: "<body>\n", replace: "<body>\n  h1 { color: saddlebrown; }\n" }
+  l1: "Hãy nhìn phần xem trước. Ở đầu trang có những dòng mã CSS hiện ra như chữ bình thường không? Nếu có, trình duyệt đang coi chúng là nội dung của trang. Hãy xem lại phần “CSS viết ở đâu” ở bài “CSS là gì?” và so sánh với chỗ bạn đã viết CSS."
+  l2: |
+    Trình duyệt chỉ đọc CSS khi nó nằm trong phần tử style. Ở chỗ khác, CSS chỉ là chữ bình thường và hiện ra trên trang. Hãy đặt quy tắc của bạn giữa thẻ mở và thẻ đóng của phần tử style, trong phần head, ngay dưới tên trang:
+    ```html
+    <___>
+      quy tắc CSS của bạn
+    </___>
+    ```
+
+- when:
+    failing: [name_has_color]
+  mistakes:
+    - text: "색 이름을 베트남어로 썼다(color: nâu;) → 그 줄이 무시되어 가게 이름이 검은색 그대로다"
+      apply:
+        - { file: index.html, find: "saddlebrown", replace: "nâu" }
+    - text: "입력기를 베트남어(V) 모드로 둔 채 쳐서 property 이름이 바뀌었다(예: colỏ) → 그 줄이 무시되어 검은색 그대로다"
+      apply:
+        - { file: index.html, find: "color:", replace: "colỏ:" }
+    - text: "속성처럼 : 대신 = 를 썼다(color = saddlebrown;) → 그 줄이 무시되어 검은색 그대로다"
+      apply:
+        - { file: index.html, find: "color: saddlebrown", replace: "color = saddlebrown" }
+    - text: "</style>을 빠뜨렸다 → 그 아래가 전부 CSS로 읽혀 페이지가 텅 빈다(탭 이름은 보인다)"
+      apply:
+        - { file: index.html, find: "</style>", replace: "" }
+  l1: "Tên quán trong phần xem trước đã đổi màu chưa? Nếu vẫn màu đen, trình duyệt đã bỏ qua quy tắc của bạn mà không báo lỗi. Hãy so sánh quy tắc của bạn với ví dụ trong bài “CSS là gì?”, từng ký tự một: chỗ nào khác? Nếu cả trang trống trơn, trình duyệt đang nghĩ phần CSS kết thúc ở đâu?"
+  l2: |
+    Quy tắc cho tên quán có bộ chọn h1. Bên trong { } là property color, dấu :, một tên màu tiếng Anh, rồi dấu ;. Viết sai một ký tự, dùng = thay cho :, hay viết tên màu bằng tiếng Việt thì trình duyệt bỏ qua cả dòng. Hãy gõ mã bằng chế độ tiếng Anh (E) của bộ gõ. Nếu cả trang trống trơn, hãy kiểm tra phần tử style đã có thẻ đóng chưa.
+    ```css
+    h1 {
+      ___: ___;
+    }
+    ```
+  l3:
+    file: index.html
+    at: "<title>"
+    code: |
+      <style>
+        h1 {
+          color: {{tên một màu bằng tiếng Anh}};
+        }
+      </style>
