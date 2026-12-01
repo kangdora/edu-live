@@ -95,14 +95,12 @@ function guardScripts(html: string): string {
 function withRunner(html: string, runnerSrc: string, cfg: RunnerConfig, testsSrc?: string): string {
   html = guardScripts(html);
   const full = { loopMessage: T.loopTooLong, ...cfg };
-  html = injectEarly(html, `<script>${scriptSafe(runnerSrc)}
-__eduLive.init(${JSON.stringify(full)});</script>`);
-  if (cfg.mode === 'check' && testsSrc !== undefined) {
-    html = injectLate(html, `<script>__eduLive.register(function (${TEST_PARAMS.join(', ')}) {
-${scriptSafe(testsSrc)}
-});</script>`);
-  }
-  return html;
+  // Tests go in right after the runner, before any student markup: an unclosed <style>, <title>, <textarea> or
+  // comment would swallow a script placed at the end, and the tests would never be registered. They run on load.
+  const tests = cfg.mode === 'check' && testsSrc !== undefined
+    ? `<script>__eduLive.register(function (${TEST_PARAMS.join(', ')}) {\n${scriptSafe(testsSrc)}\n});</script>`
+    : '';
+  return injectEarly(html, `<script>${scriptSafe(runnerSrc)}\n__eduLive.init(${JSON.stringify(full)});</script>${tests}`);
 }
 
 /** The student's work: entry file with its linked files inlined. */
