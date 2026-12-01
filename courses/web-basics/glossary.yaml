@@ -80,7 +80,7 @@
   note: "규칙 맨 앞의 h1, body처럼 규칙이 어느 요소에 적용될지 고르는 부분. 레슨 3에서는 요소 이름만 다룬다(class, id는 아직). 일반 용어(개념은 CSS rule)"
 - term: CSS property
   text: "property"
-  note: "color, background-color처럼 무엇을 바꿀지 나타내는 이름. HTML 속성(attribute, thuộc tính)과 헷갈리지 않게 'thuộc tính'이나 'thuộc tính CSS'라고 하지 않고, file처럼 영어 그대로 쓴다. 일반 용어(개념은 CSS rule)"
+  note: "color, background-color처럼 무엇을 바꿀지 나타내는 이름. HTML 속성(attribute, thuộc tính)과 헷갈리지 않게 'thuộc tính'이나 'thuộc tính CSS'라고 하지 않고, file처럼 영어 그대로 쓴다. 밖의 자료에서는 'thuộc tính CSS'라고 부르므로, 학생이 그 말을 쓰면 property를 뜻한다. 일반 용어(개념은 CSS rule)"
 - term: style element
   text: "phần tử style"
   note: "<style>…</style>. 레슨 3에서는 head 안, title 아래에 두고 CSS 규칙을 담는다. 이 안에 없으면 브라우저가 CSS를 글로 보고 화면에 그대로 보여 준다"
