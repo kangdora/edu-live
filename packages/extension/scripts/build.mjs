@@ -2,7 +2,8 @@
 // browser JavaScript and are served as they are.
 import * as esbuild from 'esbuild';
 
-const watch = process.argv.includes('--watch');
+const watch = process.argv.includes("--watch");
+const production = process.argv.includes("--production");
 const options = {
   entryPoints: ['src/extension.ts'],
   bundle: true,
@@ -11,7 +12,8 @@ const options = {
   format: 'cjs',
   target: 'node18',
   external: ['vscode'],
-  sourcemap: true,
+  sourcemap: !production,
+  minify: production,
   logLevel: 'info',
 };
 

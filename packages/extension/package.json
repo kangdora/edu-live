@@ -18,6 +18,12 @@
     "workspaceContains:*/course.yaml",
     "workspaceContains:courses/*/course.yaml"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "Student code only runs inside sandboxed preview iframes; nothing from the workspace is executed by the extension host."
+    }
+  },
   "contributes": {
     "viewsContainers": {
       "activitybar": [
@@ -117,7 +123,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "package": "node scripts/build.mjs --production && vsce package --no-dependencies --skip-license --allow-missing-repository -o edu-live.vsix"
   },
   "dependencies": {
     "acorn": "^8.19.0",
@@ -130,6 +137,7 @@
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^20.0.0",
     "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.24.0",
     "typescript": "^5.6.0"
   }

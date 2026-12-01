@@ -1,0 +1,10 @@
+# Only dist/ (the bundled host code), media/ and package.json go into the .vsix.
+src/**
+scripts/**
+test/**
+node_modules/**
+tsconfig.json
+**/*.map
+*.vsix
+.test-out/**
+.gitignore
