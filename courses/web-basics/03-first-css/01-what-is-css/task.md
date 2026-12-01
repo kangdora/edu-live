@@ -106,6 +106,8 @@ Bạn có thấy thông báo lỗi nào không? Không có. Giống HTML, CSS c�
 
 > **Lưu ý:** Khi màu không đổi, hãy so sánh quy tắc của bạn với ví dụ, từng ký tự một: bộ chọn, property, tên màu, dấu `:` và dấu `;`.
 
+> **Lưu ý:** Khi gõ mã CSS, hãy chuyển bộ gõ sang chế độ tiếng Anh (E). Ở chế độ tiếng Việt (V), bộ gõ có thể tự thêm dấu vào những từ như `color`, và trình duyệt sẽ bỏ qua dòng đó.
+
 ## Tóm tắt
 
 - Mã CSS cho trình duyệt biết trang trông như thế nào. Quy tắc CSS viết trong phần tử style, trong phần head.
