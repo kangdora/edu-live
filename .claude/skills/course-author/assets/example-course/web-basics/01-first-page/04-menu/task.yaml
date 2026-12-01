@@ -1,0 +1,9 @@
+kind: closed
+title: "Thực đơn"
+uses: [element, list]
+entry: index.html
+files: [index.html]
+carry: previous
+ai:
+  objectives: "ul과 li로 메뉴 목록을 만든다. 요소 안에 요소를 넣는 구조 연습"
+  spoilers: []   # task.md가 ul, li를 이미 말한다

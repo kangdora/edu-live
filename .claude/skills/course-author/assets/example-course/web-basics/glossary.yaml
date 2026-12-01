@@ -1,0 +1,30 @@
+# 개념(introduces/uses에 쓰는 것)과 일반 용어를 함께 싣는다.
+- term: element
+  text: "phần tử"
+  note: "여는 태그, 내용, 닫는 태그를 합친 것. 태그(tag)라는 말과 함께 가르친다"
+- term: tag
+  text: "thẻ"
+  note: "<p>처럼 꺾쇠괄호로 쓰는 표시. 내용이 어떤 종류인지 브라우저에 알려 준다"
+- term: opening tag
+  text: "thẻ mở"
+  note: "<p>"
+- term: closing tag
+  text: "thẻ đóng"
+  note: "</p>. 이름 앞에 / 가 붙는다"
+- term: heading
+  text: "tiêu đề"
+  note: "h1~h6. 레슨 1에서는 h1만 다룬다"
+- term: paragraph
+  text: "đoạn văn"
+  note: "p"
+- term: list
+  text: "danh sách"
+  note: "ul(점 목록), ol(번호 목록), 항목 li"
+- term: list item
+  text: "mục"
+  note: "li. 목록의 항목 하나"
+- term: browser
+  text: "trình duyệt"
+- term: preview
+  text: "phần xem trước"
+  note: "확장 패널의 미리보기"
