@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { ClassState, InstructorMessage, Role } from './types.ts';
 import { Connection, type ConnStatus } from './connection.ts';
 import { DashContext, type Dash, type ToastKind } from './ctx.ts';
-import { clearSession, saveSession, type Session } from './session.ts';
+import { clearSession, saveSession, takeSessionFromHash, type Session } from './session.ts';
 import { closeRoom, errorText } from './api.ts';
 import { handQueue, indexCourse, isStuck } from './model.ts';
 import { ROLE_LABEL } from './format.ts';
@@ -21,6 +21,19 @@ import { CodeViewer } from './components/CodeViewer.tsx';
 export function App({ initial }: { initial: Session | null }) {
   const [session, setSession] = useState(initial);
   const [notice, setNotice] = useState<string | null>(null);
+  // A sign-in link (#room=…&token=…) opened in a tab that already shows the dashboard arrives as a hash change,
+  // not a page load: take it the same way (store it, strip the token from the URL) and switch to that room.
+  useEffect(() => {
+    const on = () => {
+      const s = takeSessionFromHash();
+      if (s) {
+        setNotice(null);
+        setSession(s);
+      }
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
   if (!session) {
     return <SignIn notice={notice} onSignedIn={(s) => { saveSession(s); setNotice(null); setSession(s); }} />;
   }
