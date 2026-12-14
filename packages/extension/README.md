@@ -1,6 +1,8 @@
-# edu-live 확장 (M1)
+# edu-live 확장 (M1 + M2)
 
-강의 팩을 VS Code에서 혼자 풀 수 있게 하는 확장이다. 서버, 대시보드, AI 튜터는 없다(M2). 설계는 `DESIGN.md`(v0.1)와 `DESIGN-v0.2-proposal.md`, 강의 팩 포맷은 course-author 스킬의 `references/format.md`를 따른다.
+강의 팩을 VS Code에서 풀게 하는 확장이다. 혼자서도 다 되고(M1), 수업 서버에 들어가면 강사 상황판과 AI 힌트 튜터가 붙는다(M2).
+설계는 `DESIGN.md`(v0.1), `DESIGN-v0.2-proposal.md`, `DESIGN-M2-access.md`, 서버와 주고받는 모양은 `protocol/README.md`,
+강의 팩 포맷은 course-author 스킬의 `references/format.md`를 따른다. 서버는 `server/`, 대시보드는 `dashboard/`에 있다.
 
 ## 되는 것
 
@@ -21,11 +23,23 @@
 | 모두 지우기 | 트리 제목의 … 메뉴. 확인을 받고 그 강의의 진행 기록과 `work/` 폴더를 모두 지운다. 시연을 처음부터 다시 하거나 컴퓨터실 PC를 다음 학생이 쓸 때 |
 | 제한 모드 | 신뢰하지 않은 폴더에서도 돈다. 학생 코드는 sandbox iframe 안에서만 실행된다 |
 
+### 수업 모드 (M2)
+
+| 기능 | 내용 |
+|---|---|
+| 수업 들어가기 | 과제 패널 위 막대나 트리 제목의 플러그 버튼, 상태 표시줄. 방 코드, 이름, 좌석 번호를 넣는다. 서버 주소는 설정 `eduLive.serverUrl`(학생용 팩에 미리 넣을 수 있다) 또는 직접 입력. 학생 토큰은 SecretStorage에 두어 VS Code를 다시 켜도 같은 방에 다시 들어간다 |
+| 이벤트 | 과제 열기, 상태, 채점 결과와 코드, 힌트, 어려워요, 리액션, 손들기, 30초마다 heartbeat. 큐에 쌓았다가 서버가 ack한 것만 지운다(최대 1000개, 넘치면 heartbeat부터). 끊기면 1초부터 30초까지 늘려 가며 다시 붙는다 |
+| AI 힌트 | 힌트 1·2는 서버의 AI 튜터에게 묻는다(한 줄 메모 선택). AI가 꺼졌거나, 검증에 실패했거나, 제한에 걸렸거나, 응답이 없으면 강의 팩의 정적 힌트를 그대로 보인다. 힌트 3(따라 치기)은 늘 정적이다 |
+| AI 도움 | 어려워요를 누르면 그 절을 다시 설명, 실행 오류의 "무슨 뜻이에요?", 개념 묻기, 통과 뒤 "더 좋게 만들려면?". 강사가 대시보드에서 모드별로 끌 수 있다 |
+| 강사 → 학생 | 공지, 손들기 답장, 선생님 힌트, 힌트 단계 해금, 과제 따라오기(follow), 코드 요청. 방이 닫히면 혼자 하는 모드로 돌아간다 |
+| 수업 열기 (강사) | 트리 제목의 … 메뉴. 열린 강의 팩(정답 포함)을 서버에 올리고(같은 버전이 있으면 건너뜀) 방을 만들고 대시보드를 연다. owner 토큰은 SecretStorage에 둔다 |
+
 ## 수업에서 쓰기
 
 1. 확장 설치 파일: `npm run package` → `packages/extension/edu-live.vsix`
-2. 학생용 팩: 저장소 루트에서 `node packages/cli/edu-live.mjs pack courses/<id>` → `dist-packs/<id>-<version>-student.zip`. 먼저 검사(정적 검사 + 브라우저 테스트)를 돌리고, 실패하면 만들지 않는다. 정답(`solution/`), 강사 노트, 퀴즈(`polls/`), `hints.yaml`의 `apply`는 빠진다.
+2. 학생용 팩: 저장소 루트에서 `node packages/cli/edu-live.mjs pack courses/<id> --server http://<서버 주소>:8080` → `dist-packs/<id>-<version>-student.zip`. 먼저 검사(정적 검사 + 브라우저 테스트)를 돌리고, 실패하면 만들지 않는다. 정답(`solution/`), 강사 노트, 퀴즈(`polls/`), `hints.yaml`의 `apply`는 빠진다. `--server`를 주면 팩에 `.vscode/settings.json`(서버 주소)이 들어가서 학생은 방 코드만 친다.
 3. 학생 PC마다: `code --install-extension edu-live.vsix`, 팩 zip을 풀고 그 폴더를 VS Code로 연다. 확장이 `course.yaml`을 찾아 트리에 강의를 띄운다.
+4. 수업 서버: `server/README.md`. 강사는 전체 강의 팩 폴더를 연 VS Code에서 "수업 열기 (강사)"를 하고, 칠판에 방 코드를 적는다.
 
 ## 개발
 
@@ -37,6 +51,7 @@ npm test
 code --new-window --extensionDevelopmentPath="$PWD" ..\..\playground
 ```
 
+- `npm run test:e2e`: 띄워 둔 수업 서버(`E2E_SERVER`, 기본 `http://localhost:8090`, 팀 비밀번호는 `E2E_PASSCODE`)에 확장의 수업 코드로 붙어서 팩 올리기부터 방 닫기까지 확인한다. 서버에 Claude 키가 있으면 실제 힌트를 받는다.
 - `npm test`: 단위 테스트(`test/unit.test.ts`, node --test)와 브라우저 테스트(`test/browser.ts`). 브라우저 테스트는 설치된 Chrome이나 Edge를 headless로 띄워 확장의 러너로 두 강의 팩의 모든 실습을 채점한다. 시작 파일은 실패, 정답은 통과, `apply`가 있는 실수는 모두 자기 힌트 규칙을 골라야 한다. 무한 루프가 루프 가드에 멈추는지도 본다. `npm run test:unit`은 단위 테스트만.
 - `playground/`와 `playground-ko/`는 git에 넣지 않는 연습 워크스페이스다. 각각 `.vscode/settings.json`에 `"eduLive.coursePath": "../courses/web-basics"`(베트남어), `"../courses/web-basics-ko"`(한국어 시연판)를 둔다. 설정이 없으면 워크스페이스 루트와 두 단계 아래까지 `course.yaml`을 찾는다.
 - 강의마다 워크스페이스를 따로 둔다. 작업 폴더가 `work/<레슨>/<항목>/`이라 두 강의를 한 워크스페이스에 열면 같은 폴더를 쓴다.
@@ -51,7 +66,9 @@ code --new-window --extensionDevelopmentPath="$PWD" ..\..\playground
 - 러너 방식은 v0.1 §10.1의 방식 A(srcdoc iframe)다. 웹뷰 CSP에 `script-src 'unsafe-inline'`이 있어야 학생 코드가 돈다. `connect-src`가 없어 네트워크는 막힌다.
 - 루프 가드는 `<script>` 안의 반복문만 센다. `onclick=` 같은 인라인 이벤트 속성은 세지 않는다(v0.1 T2.3과 같다).
 - 따라치기(L3)는 코드를 보여 주기만 한다(복사 불가). 에디터 데코레이션은 M3다.
-- 진행 상태는 `workspaceState`에만 있다. 수업 연결, 이벤트 전송, AI 모드는 없다.
+- 진행 상태는 `workspaceState`에 있고 서버로는 이벤트만 간다. 서버는 이벤트를 다시 재생해 상황판을 만든다.
+- v0.1은 프롬프트를 클라이언트에서 조립했지만, v0.2(D7 뒤집기)대로 서버가 조립하고 검증한다. 확장은 모드, 단계, 파일, 마지막 채점 결과만 보낸다.
+- 수업 막대와 AI 도움은 Preact 없이 기존 순수 JS 패널에 붙였다.
 
 ## 실제 VS Code와 브라우저 테스트에서 찾아 고친 것
 
