@@ -217,6 +217,11 @@ class Controller {
 
   async next(): Promise<void> {
     if (!this.current || !this.course) return;
+    // Moving on from a theory page counts as having read it (the panel also marks it at the end of the page).
+    const cur = this.current;
+    if (cur.kind === 'theory' && this.progress && this.progress.get(cur.id).status === 'new') {
+      this.progress.update(cur.id, (p) => ({ ...p, status: 'done' }));
+    }
     const n = this.course.items[this.current.index + 1];
     if (n) await this.open(n.id);
   }

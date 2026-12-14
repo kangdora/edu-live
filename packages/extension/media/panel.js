@@ -182,7 +182,34 @@
     if (t.kind === 'choice') renderOptions();
     wire();
     renderDynamic();
+    watchReading();
   }
+
+  // Theory: scrolling to the end of the page counts as reading it, so the tree gets its check mark without the
+  // student having to find the button. The footer has to stay in view for a moment, and not in the first instant
+  // after rendering, when the preview frames have not grown to their real height yet.
+  let readObserver = null;
+  function watchReading() {
+    if (readObserver) readObserver.disconnect();
+    readObserver = null;
+    const t = task;
+    const footer = app.querySelector('#footer');
+    if (!t || t.kind !== 'theory' || t.status === 'done' || !footer || typeof IntersectionObserver !== 'function') return;
+    const shownAt = Date.now();
+    let timer = 0;
+    const observer = new IntersectionObserver((entries) => {
+      clearTimeout(timer);
+      if (!entries.some((e) => e.isIntersecting)) return;
+      timer = setTimeout(() => {
+        if (task !== t || t.status === 'done') return;
+        observer.disconnect();
+        vscode.postMessage({ type: 'markDone' });
+      }, Math.max(800, 1500 - (Date.now() - shownAt)));
+    }, { threshold: 0.9 });
+    observer.observe(footer);
+    readObserver = observer;
+  }
+
 
   function renderOptions() {
     const t = task;
