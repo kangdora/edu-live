@@ -3,6 +3,7 @@ package dev.edulive.room;
 import dev.edulive.common.ApiException;
 import dev.edulive.config.EduProperties;
 import dev.edulive.state.RoomStateService;
+import dev.edulive.tutor.TutorModel;
 import dev.edulive.ws.SessionHub;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
@@ -23,12 +24,14 @@ public class RoomController {
     private final RoomService rooms;
     private final RoomStateService states;
     private final SessionHub hub;
+    private final TutorModel model;
     private final EduProperties props;
 
-    public RoomController(RoomService rooms, RoomStateService states, SessionHub hub, EduProperties props) {
+    public RoomController(RoomService rooms, RoomStateService states, SessionHub hub, TutorModel model, EduProperties props) {
         this.rooms = rooms;
         this.states = states;
         this.hub = hub;
+        this.model = model;
         this.props = props;
     }
 
@@ -48,7 +51,7 @@ public class RoomController {
     public Map<String, Object> health() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("ok", true);
-        m.put("ai", false);  // the AI tutor comes next
+        m.put("ai", model.available());
         m.put("policy", props.policyName());
         return m;
     }
