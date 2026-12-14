@@ -1,0 +1,37 @@
+# edu-live class server + PostgreSQL. Fill .env first (copy .env.example), then: docker compose up --build
+# Students and the dashboard reach the server at http://<this PC's IP>:${SERVER_PORT}.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-edulive}
+      POSTGRES_USER: ${POSTGRES_USER:-edulive}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"   # lets the server run outside compose (./gradlew bootRun) against the same database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 12
+
+  server:
+    build: .
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-edulive}
+      EDU_DATA_DIR: /data
+      SERVER_PORT: "8080"
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    volumes:
+      - pack-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  pack-data:
