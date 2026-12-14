@@ -24,3 +24,9 @@ packages/extension/dist/
 playground*/
 .test-out/
 dist-packs/
+
+# Class server: build output, uploaded packs, and the dashboard build it serves (npm run build in dashboard/)
+server/.gradle/
+server/build/
+server/data/
+server/src/main/resources/static/dashboard/

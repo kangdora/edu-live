@@ -1,0 +1,35 @@
+# Settings come from the environment or from the repository's .env (see ../.env.example).
+spring:
+  application:
+    name: edu-live-server
+  config:
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/edulive}
+    username: ${POSTGRES_USER:edulive}
+    password: ${POSTGRES_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 32MB
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+edu:
+  room-create-policy: ${ROOM_CREATE_POLICY:passcode}
+  room-create-passcode: ${ROOM_CREATE_PASSCODE:}
+  ai-for-open-rooms: ${AI_FOR_OPEN_ROOMS:false}
+  room-idle-hours: ${ROOM_IDLE_HOURS:24}
+  data-dir: ${EDU_DATA_DIR:./data}
+  event-retention-days: ${EVENT_RETENTION_DAYS:30}
+  tutor:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model-smart: ${TUTOR_MODEL_SMART:claude-sonnet-5-5}
+    model-fast: ${TUTOR_MODEL_FAST:claude-haiku-5-5}
+    effort: ${TUTOR_EFFORT:low}
+    cooldown-sec: ${TUTOR_COOLDOWN_SEC:10}
+    per-task-limit: ${TUTOR_PER_TASK_LIMIT:3}
+    per-task-window-min: ${TUTOR_PER_TASK_WINDOW_MIN:10}
+    room-daily-limit: ${TUTOR_ROOM_DAILY_LIMIT:600}
+    timeout-sec: ${TUTOR_TIMEOUT_SEC:15}
