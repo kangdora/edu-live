@@ -8,11 +8,11 @@ import { clockText, MODE_LABEL, modeLabel, seatText } from '../format.ts';
 import { cls, Empty, StudentSelect } from './common.tsx';
 
 const MODE_HELP: Record<AiMode, string> = {
-  hint: '도움 탭의 힌트 1·2단계',
-  error: '콘솔과 에러 줄 옆 "무슨 뜻이에요?"',
+  hint: '과제 패널 힌트 칸의 힌트 1·2단계',
+  error: '채점 결과의 실행 오류 아래 "무슨 뜻이에요?"',
   reexplain: '절마다 "어려워요"를 누르면 다시 설명 (꺼도 어려워요 횟수는 계속 모입니다)',
-  concept: '도움 탭의 "개념 묻기"',
-  review: '통과한 뒤 "더 좋게 만들려면?"',
+  concept: '과제 패널 아래쪽의 "개념 묻기" 칸',
+  review: '통과한 뒤 힌트 칸의 "더 좋게 만들려면?"',
 };
 
 function ModeSwitches() {
