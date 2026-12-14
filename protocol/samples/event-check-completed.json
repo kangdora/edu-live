@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "3f1c2a7e-5b6d-4e8f-9a0b-1c2d3e4f5a6b",
+  "type": "check.completed",
+  "ts": "2026-12-14T08:00:30.000Z",
+  "payload": {
+    "taskId": "01-first-page/02-cafe-name",
+    "attempt": 4,
+    "passed": false,
+    "results": [
+      {
+        "id": "has_one_h1",
+        "status": "pass"
+      },
+      {
+        "id": "has_p",
+        "status": "fail"
+      }
+    ],
+    "runtimeErrors": []
+  }
+}

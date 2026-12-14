@@ -1,0 +1,261 @@
+{
+  "type": "state",
+  "state": {
+    "room": {
+      "code": "K7PQ2M",
+      "title": "Lớp web 1",
+      "courseId": "web-basics",
+      "courseVersion": "0.3.1",
+      "aiEnabled": true,
+      "aiModes": {
+        "hint": true,
+        "error": true,
+        "reexplain": true,
+        "concept": true,
+        "review": true
+      },
+      "closed": false
+    },
+    "course": {
+      "title": "Lập trình web cơ bản",
+      "language": "vi",
+      "lessons": [
+        {
+          "id": "01-first-page",
+          "title": "Trang web đầu tiên",
+          "items": [
+            {
+              "id": "01-first-page/01-what-is-html",
+              "title": "HTML là gì?",
+              "kind": "theory"
+            },
+            {
+              "id": "01-first-page/02-cafe-name",
+              "title": "Tên quán của bạn",
+              "kind": "closed"
+            },
+            {
+              "id": "01-first-page/03-lists",
+              "title": "Danh sách",
+              "kind": "theory"
+            },
+            {
+              "id": "01-first-page/04-menu",
+              "title": "Thực đơn",
+              "kind": "closed"
+            }
+          ]
+        },
+        {
+          "id": "02-structure-and-images",
+          "title": "Cấu trúc trang và ảnh",
+          "items": [
+            {
+              "id": "02-structure-and-images/01-page-structure",
+              "title": "Cấu trúc trang",
+              "kind": "theory"
+            },
+            {
+              "id": "02-structure-and-images/02-tab-name",
+              "title": "Tên quán trên tab",
+              "kind": "closed"
+            },
+            {
+              "id": "02-structure-and-images/03-images",
+              "title": "Thêm ảnh vào trang",
+              "kind": "theory"
+            },
+            {
+              "id": "02-structure-and-images/04-cafe-photo",
+              "title": "Ảnh của quán",
+              "kind": "closed"
+            }
+          ]
+        },
+        {
+          "id": "03-first-css",
+          "title": "CSS đầu tiên: màu của quán",
+          "items": [
+            {
+              "id": "03-first-css/01-what-is-css",
+              "title": "CSS là gì?",
+              "kind": "theory"
+            },
+            {
+              "id": "03-first-css/02-name-color",
+              "title": "Màu của tên quán",
+              "kind": "closed"
+            },
+            {
+              "id": "03-first-css/03-background",
+              "title": "Màu nền",
+              "kind": "theory"
+            },
+            {
+              "id": "03-first-css/04-page-colors",
+              "title": "Màu nền cho trang",
+              "kind": "closed"
+            }
+          ]
+        }
+      ]
+    },
+    "students": [
+      {
+        "id": "s_a1b2c3",
+        "name": "An",
+        "seat": "3",
+        "online": true,
+        "currentTask": "01-first-page/02-cafe-name",
+        "lastSeen": "2026-12-14T08:01:10Z",
+        "hand": {
+          "raisedAt": "2026-12-14T08:00:40Z",
+          "taskId": "01-first-page/02-cafe-name",
+          "text": "Tôi không hiểu thẻ p"
+        },
+        "tasks": {
+          "01-first-page/01-what-is-html": {
+            "status": "done",
+            "attempts": 0,
+            "failing": [],
+            "hintLevel": 0,
+            "hard": 1,
+            "stuck": false,
+            "updatedAt": "2026-12-14T07:55:00Z"
+          },
+          "01-first-page/02-cafe-name": {
+            "status": "failed",
+            "attempts": 4,
+            "failing": [
+              "has_p"
+            ],
+            "hintLevel": 2,
+            "hard": 0,
+            "stuck": true,
+            "updatedAt": "2026-12-14T08:00:30Z"
+          }
+        }
+      },
+      {
+        "id": "s_d4e5f6",
+        "name": "Bình",
+        "seat": "7",
+        "online": true,
+        "currentTask": "01-first-page/04-menu",
+        "lastSeen": "2026-12-14T08:01:05Z",
+        "hand": null,
+        "tasks": {
+          "01-first-page/01-what-is-html": {
+            "status": "done",
+            "attempts": 0,
+            "failing": [],
+            "hintLevel": 0,
+            "hard": 0,
+            "stuck": false,
+            "updatedAt": "2026-12-14T07:50:00Z"
+          },
+          "01-first-page/02-cafe-name": {
+            "status": "passed",
+            "attempts": 1,
+            "failing": [],
+            "hintLevel": 0,
+            "hard": 0,
+            "stuck": false,
+            "updatedAt": "2026-12-14T07:56:00Z"
+          },
+          "01-first-page/03-lists": {
+            "status": "done",
+            "attempts": 0,
+            "failing": [],
+            "hintLevel": 0,
+            "hard": 0,
+            "stuck": false,
+            "updatedAt": "2026-12-14T07:58:00Z"
+          },
+          "01-first-page/04-menu": {
+            "status": "failed",
+            "attempts": 1,
+            "failing": [
+              "has_ul"
+            ],
+            "hintLevel": 1,
+            "hard": 0,
+            "stuck": false,
+            "updatedAt": "2026-12-14T08:00:50Z"
+          }
+        }
+      },
+      {
+        "id": "s_g7h8i9",
+        "name": "Chi",
+        "seat": "12",
+        "online": false,
+        "currentTask": null,
+        "lastSeen": "2026-12-14T07:40:00Z",
+        "hand": null,
+        "tasks": {}
+      }
+    ],
+    "reactions": {
+      "lost": 2,
+      "done": 1,
+      "too_fast": 1,
+      "too_slow": 0
+    },
+    "hard": {
+      "01-first-page/01-what-is-html": {
+        "tag-la-gi": 1
+      }
+    },
+    "failures": {
+      "01-first-page/02-cafe-name": {
+        "has_p": {
+          "fails": 4,
+          "students": 1
+        }
+      },
+      "01-first-page/04-menu": {
+        "has_ul": {
+          "fails": 1,
+          "students": 1
+        }
+      }
+    },
+    "aiLog": [
+      {
+        "at": "2026-12-14T08:00:20Z",
+        "studentId": "s_a1b2c3",
+        "name": "An",
+        "taskId": "01-first-page/02-cafe-name",
+        "mode": "hint",
+        "level": 2,
+        "ok": true,
+        "note": "Tôi không biết viết câu giới thiệu ở đâu",
+        "text": "Câu giới thiệu cần nằm trong một phần tử đoạn văn, ngay dưới tên quán.",
+        "followupQuestion": "Trong mã của bạn, câu giới thiệu đang nằm trong phần tử nào?",
+        "summaryKo": "소개 문장을 p로 감싸라고 방향만 줌",
+        "validatorFailures": []
+      },
+      {
+        "at": "2026-12-14T07:59:00Z",
+        "studentId": "s_a1b2c3",
+        "name": "An",
+        "taskId": "01-first-page/02-cafe-name",
+        "mode": "hint",
+        "level": 1,
+        "ok": false,
+        "note": null,
+        "text": null,
+        "followupQuestion": null,
+        "summaryKo": null,
+        "validatorFailures": [
+          "l1_tag"
+        ]
+      }
+    ],
+    "aiUsage": {
+      "today": 2,
+      "limit": 600
+    }
+  }
+}
