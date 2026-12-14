@@ -169,7 +169,8 @@
     "typecheck": "tsc --noEmit",
     "package": "node scripts/build.mjs --production && vsce package --no-dependencies --skip-license --allow-missing-repository -o edu-live.vsix",
     "test": "node scripts/test.mjs",
-    "test:unit": "node scripts/test.mjs --unit"
+    "test:unit": "node scripts/test.mjs --unit",
+    "test:e2e": "esbuild test/e2e-class.ts --bundle --platform=node --target=node18 --outfile=.test-out/e2e-class.cjs --external:bufferutil --external:utf-8-validate --log-level=warning && node .test-out/e2e-class.cjs"
   },
   "dependencies": {
     "acorn": "^8.19.0",

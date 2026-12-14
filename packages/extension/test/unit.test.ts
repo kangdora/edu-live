@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as path from 'path';
 import { extractTests, loadCourse } from '../src/course';
+import { EventQueue, QUEUE_MAX, envelope, normalizeServer, wsUrl } from '../src/class';
 import { buildWork } from '../src/document';
 import { levelStates, selectRule } from '../src/hints';
 import { guardLoops } from '../src/loopguard';
@@ -95,4 +96,43 @@ test('renderTask: preview blocks, callouts in both languages, section ids', () =
   assert.equal(sectionId('Thử quên thẻ đóng'), 'thử-quên-thẻ-đóng');
   assert.equal(sectionId('닫는 태그를 빠뜨려 보면'), '닫는-태그를-빠뜨려-보면');
   assert.equal(sectionId('Tags &amp; <code>p</code>!'.replace(/<[^>]+>/g, '')), 'tags-p');
+});
+
+test('class queue: acked events leave, heartbeats are dropped first when full (DESIGN.md 8.4)', () => {
+  const q = new EventQueue();
+  const first = envelope('check.completed', { taskId: 'a' });
+  q.push(first);
+  q.push(envelope('heartbeat', {}));
+  for (let i = 0; i < QUEUE_MAX - 1; i++) q.push(envelope('task.opened', { taskId: String(i) }));
+  assert.equal(q.items.length, QUEUE_MAX);
+  assert.ok(!q.items.some((e) => e.type === 'heartbeat'), 'the heartbeat went first');
+  assert.equal(q.items[0], first);
+  q.push(envelope('task.opened', { taskId: 'last' }));
+  assert.notEqual(q.items[0], first, 'then the oldest');
+  const id = q.items[5]!.id;
+  assert.ok(q.ack(id));
+  assert.ok(!q.ack(id));
+  assert.equal(envelope('x', {}).v, 1);
+});
+
+test('server addresses: scheme added, ws and wss derived', () => {
+  assert.equal(normalizeServer('192.168.0.10:8080/'), 'http://192.168.0.10:8080');
+  assert.equal(normalizeServer('https://edu.example.com'), 'https://edu.example.com');
+  assert.equal(wsUrl('http://10.0.0.2:8080', '/ws/student'), 'ws://10.0.0.2:8080/ws/student');
+  assert.equal(wsUrl('https://edu.example.com/', '/ws/student'), 'wss://edu.example.com/ws/student');
+});
+
+test('levelStates: levels the instructor unlocked open without checks', () => {
+  const { course } = loadCourse(path.join(COURSES, 'web-basics'));
+  const item = course!.items.find((i) => i.files)!;
+  const fresh: ItemProgress = { status: 'new', attempts: 0, checksSinceHint: 0, hints: [] };
+  assert.deepEqual(levelStates(item, fresh, 1).map((l) => l.state), ['locked', 'locked', 'locked']);
+  assert.deepEqual(levelStates(item, fresh, 1, new Set([1, 2])).map((l) => l.state), ['open', 'open', 'locked']);
+});
+
+test('section ids match the server (protocol: section.reexplain, tutor reexplain)', () => {
+  const { course } = loadCourse(path.join(COURSES, 'web-basics'));
+  const item = course!.items.find((i) => i.id === '01-first-page/01-what-is-html')!;
+  const ids = [...renderTask(item, RUNNER, 'x').html.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['thẻ-là-gì', 'thẻ-mở-thẻ-đóng-và-phần-tử', 'thử-quên-thẻ-đóng', 'tóm-tắt']);
 });
