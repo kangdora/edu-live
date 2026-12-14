@@ -137,6 +137,8 @@ button.hand { font-size: 12px; padding: 3px 10px; }
 .ai-note label { display: block; font-size: 12px; margin-bottom: 4px; }
 .ai-note input, .ask-row input { width: 100%; box-sizing: border-box; padding: 4px 8px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--line)); border-radius: 4px; }
 .ask-row { display: flex; gap: 8px; }
+.ask-row input { flex: 1; min-width: 0; }
+.ask-row button { flex: none; white-space: nowrap; }
 .privacy { font-size: 11px; color: var(--vscode-descriptionForeground); margin-top: 3px; }
 #review-wrap { margin: 4px 0 10px; }
 .ai-pending { color: var(--vscode-descriptionForeground); font-style: italic; animation: edu-pulse 1.2s ease-in-out infinite; }
