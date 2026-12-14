@@ -29,6 +29,8 @@
 - 팀 권한: `ROOM_CREATE_POLICY=passcode`면 `passcode`가 `ROOM_CREATE_PASSCODE`와 같아야 한다(아니면 401 `passcode`). `open`이면 받지 않고 IP당 시간당 5개로 제한한다(429 `rate`).
 - 강의 팩 zip: 강의 폴더의 내용(`course.yaml`이 있는 폴더)을 그대로 담는다. 맨 위에 폴더 하나로 감싸도 된다. 정답(`solution/`)이 들어 있어야 한다.
 - 방 코드는 `23456789ABCDEFGHJKMNPQRSTUVWXYZ` 중 6자다. 방 오류: 404 `room_not_found`, 410 `room_closed`.
+- 코드 오류: 복구 코드가 틀리면 401 `recovery`, 초대 코드가 틀리면 401 `invite`, 토큰이 없거나 죽었으면 401 `unauthorized`,
+  다른 방이거나 권한이 모자라면 403 `forbidden`.
 - 학생 입장: `courseMatches`가 false면 학생이 연 강의 팩의 id나 version이 방과 다르다. 확장은 경고를 띄운다.
 
 ## 2. WebSocket
@@ -80,6 +82,9 @@
 
 ### 2.3 강사 → 서버
 
+서버는 받은 메시지가 틀렸으면 `{ "type": "error", "reason": "…" }`로 답한다(학생 쪽도 같다. 학생 이벤트의 오류에는 그 `id`가 붙는다).
+제대로 받은 명령에는 따로 답하지 않는다. 연결이 없는 학생에게 보낸 명령은 버려진다(손들기 답장만 상태의 `lastReply`로 남는다).
+
 | type | 필드 | 하는 일 |
 |---|---|---|
 | `send` | `target`: `{ "all": true }` 또는 `{ "students": ["s_…"] }`, `cmd`: 2.2의 명령 하나(`{ type, payload }`) | 학생에게 명령을 보낸다 |
@@ -92,8 +97,10 @@
 
 ```jsonc
 { "type": "state", "state": {
+  "serverTime": "2026-12-14T08:01:12Z",                             // 기다린 시간은 이 시각으로 잰다
   "room": { "code", "title", "courseId", "courseVersion", "aiEnabled", "aiModes": { … }, "closed" },
-  "course": { "title", "language", "lessons": [ { "id", "title", "items": [ { "id", "title", "kind" } ] } ] },
+  "course": { "title", "language", "lessons": [ { "id", "title", "items": [ {
+      "id", "title", "kind", "sections": [ { "id", "title" } ], "tests": [ { "id", "title" } ] } ] } ] },
   "students": [ {
     "id", "name", "seat", "online", "currentTask", "lastSeen",
     "hand": { "raisedAt", "taskId", "text" } | null,
@@ -103,14 +110,16 @@
   "reactions": { "lost", "done", "too_fast", "too_slow" },          // 최근 2분
   "hard": { "<taskId>": { "<sectionId>": 횟수 } },
   "failures": { "<taskId>": { "<testId>": { "fails": 횟수, "students": 학생 수 } } },
-  "aiLog": [ { "at", "studentId", "name", "taskId", "mode", "level", "ok", "note", "text", "followupQuestion", "summaryKo", "validatorFailures": [] } ],
+  "aiLog": [ { "at", "studentId", "name", "taskId", "mode", "level", "ok", "note", "question", "sectionId", "text",
+              "followupQuestion", "summaryKo", "validatorFailures": [] } ],
   "aiUsage": { "today", "limit" }
 } }
 ```
 
 - `stuck`: 같은 테스트가 3번 연속 실패했다.
 - `hintLevel`: 그 과제에서 본 가장 높은 힌트 단계(정적, AI, 강사 힌트 모두).
-- `aiLog`는 최근 100개, 새것이 앞이다.
+- `aiLog`는 최근 100개, 새것이 앞이다. `question`은 개념 질문(concept), `sectionId`는 다시 설명(reexplain)일 때만 있다.
+- `lastReply`는 학생이 다시 손을 들면 비워진다.
 
 ## 3. AI 튜터: `POST /api/v1/tutor`
 

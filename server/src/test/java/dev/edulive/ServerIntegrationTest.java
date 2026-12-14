@@ -147,6 +147,11 @@ class ServerIntegrationTest {
         assertThat(taskState.get("attempts").asInt()).isEqualTo(1);
         assertThat(taskState.get("failing").get(0).stringValue()).isEqualTo("has_p");
         assertThat(st.path("course").path("lessons").size()).isEqualTo(3);
+        assertThat(st.get("serverTime").isString()).isTrue();
+        JsonNode cafeItem = st.path("course").path("lessons").get(0).path("items").get(1);
+        assertThat(cafeItem.path("tests").get(2).get("title").stringValue()).isEqualTo("Có một đoạn văn (p) giới thiệu quán");
+        assertThat(st.path("course").path("lessons").get(0).path("items").get(0).path("sections").get(0).get("id").stringValue())
+                .isEqualTo("thẻ-là-gì");
 
         // tutor: order, level 1, level 2
         String hint2 = tutorBody(task, "hint", 2);
@@ -189,8 +194,15 @@ class ServerIntegrationTest {
         assertThat(snap.statusCode()).isEqualTo(200);
         assertThat(snap.body()).contains("<h1>Quán</h1>");
         assertThat(get("/api/v1/rooms/" + code + "/students/" + studentId + "/code", student).statusCode()).isEqualTo(403);
+        t.send("{\"type\":\"send\",\"target\":{\"students\":[\"" + studentId + "\"]},\"cmd\":{\"type\":\"cmd.hand.reply\",\"payload\":{\"text\":\"Thầy đến ngay\"}}}");
+        assertThat(s.next(m -> m.contains("cmd.hand.reply"))).contains("Thầy đến ngay");
+        assertThat(state(t, n -> !n.path("students").get(0).path("lastReply").isNull())
+                .path("students").get(0).get("lastReply").stringValue()).isEqualTo("Thầy đến ngay");
         t.send("{\"type\":\"hand.resolve\",\"studentId\":\"" + studentId + "\"}");
         assertThat(s.next(m -> m.contains("cmd.hand.resolved"))).isNotNull();
+        event(s, UUID.randomUUID(), "hand.raised", "{\"taskId\":\"" + task + "\"}");
+        assertThat(state(t, n -> !n.path("students").get(0).path("hand").isNull())
+                .path("students").get(0).get("lastReply").isNull()).isTrue();  // a new hand has no old reply
 
         // signals CSV, then closing the room
         HttpResponse<String> csv = get("/api/v1/rooms/" + code + "/signals.csv", owner);

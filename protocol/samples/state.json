@@ -1,6 +1,7 @@
 {
   "type": "state",
   "state": {
+    "serverTime": "2026-12-14T08:01:12Z",
     "room": {
       "code": "K7PQ2M",
       "title": "Lớp web 1",
@@ -27,22 +28,112 @@
             {
               "id": "01-first-page/01-what-is-html",
               "title": "HTML là gì?",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "thẻ-là-gì",
+                  "title": "Thẻ là gì"
+                },
+                {
+                  "id": "thẻ-mở-thẻ-đóng-và-phần-tử",
+                  "title": "Thẻ mở, thẻ đóng và phần tử"
+                },
+                {
+                  "id": "thử-quên-thẻ-đóng",
+                  "title": "Thử quên thẻ đóng"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "01-first-page/02-cafe-name",
               "title": "Tên quán của bạn",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "has_one_h1",
+                  "title": "Trang có đúng một tiêu đề lớn (h1)"
+                },
+                {
+                  "id": "h1_not_empty",
+                  "title": "Tiêu đề là tên quán của bạn, không để trống"
+                },
+                {
+                  "id": "has_p",
+                  "title": "Có một đoạn văn (p) giới thiệu quán"
+                },
+                {
+                  "id": "p_outside_h1",
+                  "title": "Đoạn văn nằm riêng, không nằm trong tiêu đề"
+                }
+              ]
             },
             {
               "id": "01-first-page/03-lists",
               "title": "Danh sách",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "danh-sách-có-dấu-chấm",
+                  "title": "Danh sách có dấu chấm"
+                },
+                {
+                  "id": "phần-tử-nằm-trong-phần-tử",
+                  "title": "Phần tử nằm trong phần tử"
+                },
+                {
+                  "id": "thử-đổi-ul-thành-ol",
+                  "title": "Thử đổi ul thành ol"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "01-first-page/04-menu",
               "title": "Thực đơn",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "has_ul",
+                  "title": "Trang có một danh sách (ul)"
+                },
+                {
+                  "id": "three_items",
+                  "title": "Danh sách có ít nhất 3 món (li)"
+                },
+                {
+                  "id": "items_not_empty",
+                  "title": "Món nào cũng có tên, không để trống"
+                }
+              ]
             }
           ]
         },
@@ -53,22 +144,108 @@
             {
               "id": "02-structure-and-images/01-page-structure",
               "title": "Cấu trúc trang",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "bộ-khung-của-một-trang",
+                  "title": "Bộ khung của một trang"
+                },
+                {
+                  "id": "phần-head-và-phần-body",
+                  "title": "Phần head và phần body"
+                },
+                {
+                  "id": "tên-trang-trên-tab",
+                  "title": "Tên trang trên tab"
+                },
+                {
+                  "id": "thử-viết-tên-quán-vào-head",
+                  "title": "Thử viết tên quán vào head"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "02-structure-and-images/02-tab-name",
               "title": "Tên quán trên tab",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "title_in_head",
+                  "title": "Tên trang (title) nằm trong phần head"
+                },
+                {
+                  "id": "title_is_cafe_name",
+                  "title": "Tên trang giống hệt tên quán ở tiêu đề lớn (h1)"
+                }
+              ]
             },
             {
               "id": "02-structure-and-images/03-images",
               "title": "Thêm ảnh vào trang",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "phần-tử-img",
+                  "title": "Phần tử img"
+                },
+                {
+                  "id": "thuộc-tính",
+                  "title": "Thuộc tính"
+                },
+                {
+                  "id": "thử-viết-sai-tên-file",
+                  "title": "Thử viết sai tên file"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "02-structure-and-images/04-cafe-photo",
               "title": "Ảnh của quán",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "has_img",
+                  "title": "Trang có một ảnh (img)"
+                },
+                {
+                  "id": "img_loads",
+                  "title": "Ảnh hiện ra được trên trang"
+                },
+                {
+                  "id": "img_has_alt",
+                  "title": "Có mô tả ảnh (alt), không để trống"
+                }
+              ]
             }
           ]
         },
@@ -79,22 +256,108 @@
             {
               "id": "03-first-css/01-what-is-css",
               "title": "CSS là gì?",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "thêm-màu-cho-tên-quán",
+                  "title": "Thêm màu cho tên quán"
+                },
+                {
+                  "id": "một-quy-tắc-css",
+                  "title": "Một quy tắc CSS"
+                },
+                {
+                  "id": "css-viết-ở-đâu",
+                  "title": "CSS viết ở đâu"
+                },
+                {
+                  "id": "thử-viết-tên-màu-bằng-tiếng-việt",
+                  "title": "Thử viết tên màu bằng tiếng Việt"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "03-first-css/02-name-color",
               "title": "Màu của tên quán",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "css_not_on_page",
+                  "title": "Mã CSS không hiện ra trên trang"
+                },
+                {
+                  "id": "name_has_color",
+                  "title": "Tên quán (h1) có màu chữ, không phải màu đen"
+                }
+              ]
             },
             {
               "id": "03-first-css/03-background",
               "title": "Màu nền",
-              "kind": "theory"
+              "kind": "theory",
+              "sections": [
+                {
+                  "id": "tô-màu-nền-cho-cả-trang",
+                  "title": "Tô màu nền cho cả trang"
+                },
+                {
+                  "id": "nhiều-dòng-trong-một-quy-tắc",
+                  "title": "Nhiều dòng trong một quy tắc"
+                },
+                {
+                  "id": "thử-quên-dấu-chấm-phẩy",
+                  "title": "Thử quên dấu chấm phẩy"
+                },
+                {
+                  "id": "tóm-tắt",
+                  "title": "Tóm tắt"
+                }
+              ],
+              "tests": []
             },
             {
               "id": "03-first-css/04-page-colors",
               "title": "Màu nền cho trang",
-              "kind": "closed"
+              "kind": "closed",
+              "sections": [
+                {
+                  "id": "yêu-cầu",
+                  "title": "Yêu cầu"
+                },
+                {
+                  "id": "kết-quả-mong-đợi",
+                  "title": "Kết quả mong đợi"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "css_not_on_page",
+                  "title": "Mã CSS không hiện ra trên trang"
+                },
+                {
+                  "id": "page_has_background",
+                  "title": "Trang có màu nền, không phải màu trắng"
+                },
+                {
+                  "id": "name_has_background",
+                  "title": "Tên quán (h1) có màu nền"
+                }
+              ]
             }
           ]
         }
@@ -134,7 +397,8 @@
             "stuck": true,
             "updatedAt": "2026-12-14T08:00:30Z"
           }
-        }
+        },
+        "lastReply": null
       },
       {
         "id": "s_d4e5f6",
@@ -183,7 +447,8 @@
             "stuck": false,
             "updatedAt": "2026-12-14T08:00:50Z"
           }
-        }
+        },
+        "lastReply": null
       },
       {
         "id": "s_g7h8i9",
@@ -193,7 +458,8 @@
         "currentTask": null,
         "lastSeen": "2026-12-14T07:40:00Z",
         "hand": null,
-        "tasks": {}
+        "tasks": {},
+        "lastReply": null
       }
     ],
     "reactions": {
@@ -234,7 +500,9 @@
         "text": "Câu giới thiệu cần nằm trong một phần tử đoạn văn, ngay dưới tên quán.",
         "followupQuestion": "Trong mã của bạn, câu giới thiệu đang nằm trong phần tử nào?",
         "summaryKo": "소개 문장을 p로 감싸라고 방향만 줌",
-        "validatorFailures": []
+        "validatorFailures": [],
+        "question": null,
+        "sectionId": null
       },
       {
         "at": "2026-12-14T07:59:00Z",
@@ -250,7 +518,9 @@
         "summaryKo": null,
         "validatorFailures": [
           "l1_tag"
-        ]
+        ],
+        "question": null,
+        "sectionId": null
       }
     ],
     "aiUsage": {

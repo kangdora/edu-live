@@ -64,7 +64,8 @@ public final class RoomState {
     }
 
     record AiEntry(Instant at, String studentId, String taskId, String mode, Integer level, boolean ok, String note,
-                   String text, String followupQuestion, String summaryKo, List<String> validatorFailures) {
+                   String question, String sectionId, String text, String followupQuestion, String summaryKo,
+                   List<String> validatorFailures) {
     }
 
     static final class StudentState {
@@ -188,7 +189,10 @@ public final class RoomState {
                 String kind = Js.str(p, "kind");
                 if (kind != null) reactions.addLast(new Reaction(at, kind));
             }
-            case "hand.raised" -> s.hand = new Hand(at, taskId, Js.str(p, "text"));
+            case "hand.raised" -> {
+                s.hand = new Hand(at, taskId, Js.str(p, "text"));
+                s.lastReply = null;  // a reply belongs to the hand it answered
+            }
             case "hand.lowered", "hand.resolved" -> s.hand = null;
             case "hand.replied" -> s.lastReply = Js.str(p, "text");
             case "ai.answered" -> {
@@ -196,7 +200,8 @@ public final class RoomState {
                 Integer level = p.has("level") && p.get("level").isNumber() ? p.get("level").asInt() : null;
                 boolean ok = Js.bool(p, "ok", false);
                 aiLog.addFirst(new AiEntry(at, studentId, taskId, Js.str(p, "mode"), level, ok, Js.str(p, "note"),
-                        Js.str(p, "text"), Js.str(p, "followupQuestion"), Js.str(p, "summaryKo"), failures));
+                        Js.str(p, "question"), Js.str(p, "sectionId"), Js.str(p, "text"), Js.str(p, "followupQuestion"),
+                        Js.str(p, "summaryKo"), failures));
                 while (aiLog.size() > AI_LOG_SIZE) aiLog.removeLast();
                 LocalDate day = at.atZone(ZoneOffset.UTC).toLocalDate();
                 if (!day.equals(aiDay)) {
@@ -232,6 +237,7 @@ public final class RoomState {
     /** The `state` object of protocol/README.md 2.4. */
     ObjectNode toJson(ObjectMapper mapper, Instant now, int aiLimit) {
         ObjectNode st = mapper.createObjectNode();
+        st.put("serverTime", now.toString());
         ObjectNode room = st.putObject("room");
         room.put("code", code);
         room.put("title", title);
@@ -258,6 +264,10 @@ public final class RoomState {
                         in.put("id", i.id());
                         in.put("title", i.title());
                         in.put("kind", i.kind());
+                        ArrayNode secs = in.putArray("sections");
+                        i.sections().forEach(sec -> secs.addObject().put("id", sec.id()).put("title", sec.title()));
+                        ArrayNode tests = in.putArray("tests");
+                        i.tests().forEach(t -> tests.addObject().put("id", t.id()).put("title", t.title()));
                     });
                 }
             }
@@ -338,6 +348,8 @@ public final class RoomState {
             else en.put("level", e.level());
             en.put("ok", e.ok());
             en.put("note", e.note());
+            en.put("question", e.question());
+            en.put("sectionId", e.sectionId());
             en.put("text", e.text());
             en.put("followupQuestion", e.followupQuestion());
             en.put("summaryKo", e.summaryKo());
