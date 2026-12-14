@@ -1,0 +1,25 @@
+{
+  "name": "edu-live-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "edu-live 강사 대시보드 (M2). 빌드 결과는 server/src/main/resources/static/dashboard/로 간다.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "mock": "node mock/server.mjs",
+    "mock:class": "node mock/server.mjs --class",
+    "test": "node --experimental-strip-types --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "ws": "^8.23.2"
+  }
+}
