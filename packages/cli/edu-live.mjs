@@ -2,7 +2,7 @@
 // edu-live course pack tools.
 //
 //   edu-live validate <course-dir>                  run the course-author skill's two checkers
-//   edu-live pack <course-dir> [--out <dir>] [--no-validate]
+//   edu-live pack <course-dir> [--out <dir>] [--server <url>] [--no-validate]
 //                                                   validate, then write <id>-<version>-student.zip
 //
 // The student pack (DESIGN v0.2 8.2, format.md 12) is the course pack without what would give answers away:
@@ -22,7 +22,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_SCRIPTS = path.resolve(here, '../../.claude/skills/course-author/scripts');
 
 function usage(code = 2) {
-  console.error('usage: edu-live validate <course-dir>\n       edu-live pack <course-dir> [--out <dir>] [--no-validate]');
+  console.error('usage: edu-live validate <course-dir>\n       edu-live pack <course-dir> [--out <dir>] [--server <url>] [--no-validate]');
   process.exit(code);
 }
 
@@ -80,9 +80,17 @@ export function stripApply(text) {
   return doc.toString();
 }
 
-export function pack(courseDir, outDir) {
+/**
+ * server: the class server address. When given, the pack carries .vscode/settings.json with eduLive.serverUrl,
+ * so students only type the room code (DESIGN-M2-access.md 3).
+ */
+export function pack(courseDir, outDir, server) {
   const course = YAML.parse(fs.readFileSync(path.join(courseDir, 'course.yaml'), 'utf8'));
   const files = studentFiles(courseDir);
+  if (server) {
+    const url = (/^https?:\/\//i.test(server) ? server : `http://${server}`).replace(/\/+$/, '');
+    files.push({ name: '.vscode/settings.json', data: Buffer.from(JSON.stringify({ 'eduLive.serverUrl': url }, null, 2) + '\n') });
+  }
   const top = `${course.id}`;
   const buf = zip(files.map((f) => ({ name: `${top}/${f.name}`, data: f.data })));
   fs.mkdirSync(outDir, { recursive: true });
@@ -94,7 +102,7 @@ export function pack(courseDir, outDir) {
 function main(argv) {
   const [cmd, ...rest] = argv;
   const flags = rest.filter((a) => a.startsWith('--'));
-  const pos = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--out');
+  const pos = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--out' && rest[i - 1] !== '--server');
   const courseDir = pos[0];
   if (!cmd || !courseDir) usage();
   if (!fs.existsSync(path.join(courseDir, 'course.yaml'))) {
@@ -109,7 +117,9 @@ function main(argv) {
     }
     const i = rest.indexOf('--out');
     const outDir = i >= 0 && rest[i + 1] ? rest[i + 1] : path.resolve('dist-packs');
-    const { target, count, bytes } = pack(courseDir, outDir);
+    const s = rest.indexOf('--server');
+    const server = s >= 0 ? rest[s + 1] : undefined;
+    const { target, count, bytes } = pack(courseDir, outDir, server);
     console.log(`\nstudent pack: ${target} (${count} files, ${Math.round(bytes / 1024)} KB)`);
     return;
   }
