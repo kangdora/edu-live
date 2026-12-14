@@ -11,7 +11,8 @@ const options = {
   platform: 'node',
   format: 'cjs',
   target: 'node18',
-  external: ['vscode'],
+  // ws's optional native speed-ups are not installed; ws falls back to plain JavaScript without them
+  external: ['vscode', 'bufferutil', 'utf-8-validate'],
   sourcemap: !production,
   minify: production,
   logLevel: 'info',

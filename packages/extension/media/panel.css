@@ -118,3 +118,30 @@ p.bad { color: var(--bad); font-weight: 600; }
 
 footer { display: flex; gap: 10px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); }
 footer:empty { display: none; }
+
+/* class mode (M2) */
+.classbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.classbar .spacer { flex: 1; }
+.cls-state { color: var(--vscode-descriptionForeground); }
+.cls-state.ok::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
+.cls-state.warn { color: var(--vscode-editorWarning-foreground, #9a6700); }
+button.react { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 2px 8px; font-size: 12px; color: var(--vscode-foreground); }
+button.react.sent { border-color: var(--ok); color: var(--ok); }
+button.hand { font-size: 12px; padding: 3px 10px; }
+.banner { margin: 8px 0 0; padding: 6px 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--vscode-textLink-foreground) 12%, transparent); font-size: 13px; }
+.banner.reply { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 0 6px; border-radius: 8px; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); vertical-align: 1px; }
+.followup { font-style: italic; }
+.asked { color: var(--vscode-descriptionForeground); margin: 4px 0; }
+.ai-note { margin: 4px 0 10px; }
+.ai-note label { display: block; font-size: 12px; margin-bottom: 4px; }
+.ai-note input, .ask-row input { width: 100%; box-sizing: border-box; padding: 4px 8px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--line)); border-radius: 4px; }
+.ask-row { display: flex; gap: 8px; }
+.privacy { font-size: 11px; color: var(--vscode-descriptionForeground); margin-top: 3px; }
+#review-wrap { margin: 4px 0 10px; }
+.ai-pending { color: var(--vscode-descriptionForeground); font-style: italic; animation: edu-pulse 1.2s ease-in-out infinite; }
+.ai-notice { color: var(--vscode-editorWarning-foreground, #9a6700); font-size: 13px; }
+@keyframes edu-pulse { 50% { opacity: 0.45; } }
+.reexplain-box, .extra { margin: 8px 0 12px; padding: 8px 12px; border-radius: var(--radius); background: var(--vscode-textBlockQuote-background); border-left: 3px solid var(--ok); }
+.extra.teacher { border-left-color: var(--vscode-editorWarning-foreground, #c69026); }
+.reexplain-box pre, .extra pre { font-family: var(--vscode-editor-font-family); font-size: 13px; background: var(--vscode-textCodeBlock-background); padding: 8px 10px; border-radius: 4px; overflow-x: auto; }

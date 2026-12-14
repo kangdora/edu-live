@@ -1,7 +1,7 @@
 {
   "name": "edu-live",
   "displayName": "edu-live",
-  "description": "Course panel, preview, checking and step-by-step hints for edu-live course packs (prototype, no server).",
+  "description": "Course panel, preview, checking and step-by-step hints for edu-live course packs, with class mode (server, dashboard, AI tutor).",
   "version": "0.0.1",
   "private": true,
   "publisher": "edu-live",
@@ -68,6 +68,24 @@
       {
         "command": "eduLive.exportSignals",
         "title": "edu-live: Export signals for revising the material (CSV)"
+      },
+      {
+        "command": "eduLive.joinClass",
+        "title": "edu-live: Vào lớp học",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "eduLive.leaveClass",
+        "title": "edu-live: Rời lớp học",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "eduLive.createClass",
+        "title": "edu-live: 수업 열기 (강사)"
+      },
+      {
+        "command": "eduLive.openDashboard",
+        "title": "edu-live: 대시보드 열기 (강사)"
       }
     ],
     "menus": {
@@ -86,6 +104,26 @@
           "command": "eduLive.exportSignals",
           "when": "view == eduLive.course",
           "group": "8_signals"
+        },
+        {
+          "command": "eduLive.joinClass",
+          "when": "view == eduLive.course && !eduLive.inClass",
+          "group": "navigation"
+        },
+        {
+          "command": "eduLive.leaveClass",
+          "when": "view == eduLive.course && eduLive.inClass",
+          "group": "7_class"
+        },
+        {
+          "command": "eduLive.createClass",
+          "when": "view == eduLive.course",
+          "group": "7_class"
+        },
+        {
+          "command": "eduLive.openDashboard",
+          "when": "view == eduLive.course",
+          "group": "7_class"
         }
       ],
       "view/item/context": [
@@ -116,6 +154,11 @@
           "type": "string",
           "default": "",
           "description": "Folder of the course pack (the one with course.yaml). Relative paths start from the workspace folder. Empty: search the workspace."
+        },
+        "eduLive.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Class server address, e.g. http://192.168.0.10:8080. Student packs can carry it in .vscode/settings.json so students only type the room code."
         }
       }
     }
@@ -133,12 +176,14 @@
     "acorn-walk": "^8.3.5",
     "magic-string": "^1.4.5",
     "markdown-it": "^14.1.0",
+    "ws": "^8.23.2",
     "yaml": "^2.6.0"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^20.0.0",
     "@types/vscode": "~1.90.0",
+    "@types/ws": "^8.18.2",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.24.0",
     "typescript": "^5.6.0"

@@ -129,7 +129,7 @@
   function renderAll() {
     frames.clear();
     const t = task;
-    let body = `<header class="head">
+    let body = `<div id="classbar" class="classbar"></div><div id="banners"></div><header class="head">
       <div class="crumb">${esc(t.lessonTitle)} · ${t.position}</div>
       <h1>${esc(t.title)}</h1>
     </header>`;
@@ -141,11 +141,19 @@
     if (t.kind === 'closed' || t.kind === 'open') {
       body += `<section class="sec"><h2 class="sec-title">${esc(UI.preview)}</h2><div id="live"></div><div id="missing"></div></section>
         <section class="sec"><h2 class="sec-title">${esc(UI.results)}</h2><div id="results"></div></section>
-        <section class="sec"><h2 class="sec-title">${esc(UI.hints)}</h2><div id="levels" class="levels"></div><div id="hint-list"></div></section>`;
+        <section class="sec"><h2 class="sec-title">${esc(UI.hints)}</h2>
+          <div id="ai-note-wrap" class="ai-note" hidden><label for="ai-note">${esc(UI.noteLabel)}</label>
+            <input id="ai-note" type="text" maxlength="200"><div class="privacy">${esc(UI.privacy)}</div></div>
+          <div id="review-wrap" hidden><button class="secondary" id="review">${esc(UI.review)}</button></div>
+          <div id="ai-status"></div><div id="levels" class="levels"></div><div id="hint-list"></div></section>`;
     } else if (t.kind === 'choice') {
       body += `<section class="sec choice"><div class="question">${t.choice.question}</div><div id="options"></div>
         <div class="toolbar plain"><button class="primary" id="submit-choice">${esc(UI.check)}</button></div><div id="choice-feedback"></div></section>`;
     }
+    body += `<section class="sec ask" id="ask" hidden><h2 class="sec-title">${esc(UI.askConcept)}</h2>
+      <div class="ask-row"><input id="ask-input" type="text" maxlength="300" placeholder="${esc(UI.conceptPlaceholder)}">
+      <button class="secondary" id="ask-btn">${esc(UI.ask)}</button></div><div class="privacy">${esc(UI.privacy)}</div></section>
+      <div id="extras"></div>`;
     body += '<footer id="footer"></footer>';
     app.innerHTML = body;
 
@@ -210,7 +218,6 @@
     readObserver = observer;
   }
 
-
   function renderOptions() {
     const t = task;
     const type = t.choice.multiple ? 'checkbox' : 'radio';
@@ -241,23 +248,38 @@
           // Matcher messages ("0 toBe 1") are for authors, not students: they go to the Output log only.
           return `<li class="${ok ? 'ok' : 'bad'}"><span class="mark">${ok ? '✓' : '✗'}</span><span>${esc(test.title)}</span></li>`;
         }).join('') + '</ul>'
-          + (last.errors.length ? `<div class="errors"><b>${esc(UI.runtimeError)}</b>${last.errors.map((e) => `<div>${esc(e)}</div>`).join('')}</div>` : '');
+          + (last.errors.length ? `<div class="errors"><b>${esc(UI.runtimeError)}</b>${last.errors.map((e) => `<div>${esc(e)}</div>`).join('')}`
+            + (cls(t).ai.error ? `<button class="link" id="explain-error" ${t.aiPending ? 'disabled' : ''}>${esc(UI.explainError)}</button>` : '') + '</div>' : '');
       }
     }
     const levels = app.querySelector('#levels');
     if (levels) {
       levels.innerHTML = t.levels.map((l) =>
-        `<div class="level ${l.state}"><button data-level="${l.level}" ${l.state === 'open' ? '' : 'disabled'}>${esc(l.label)}${l.state === 'shown' ? ' ✓' : ''}</button>`
+        `<div class="level ${l.state}"><button data-level="${l.level}" ${l.state === 'open' && !t.aiPending ? '' : 'disabled'}>${esc(l.label)}${l.state === 'shown' ? ' ✓' : ''}</button>`
         + (l.state === 'locked' && l.reason ? `<span class="reason">${esc(l.reason)}</span>` : '') + '</div>').join('');
-      levels.querySelectorAll('button[data-level]').forEach((b) => b.addEventListener('click', () => vscode.postMessage({ type: 'hint', level: Number(b.dataset.level) })));
+      levels.querySelectorAll('button[data-level]').forEach((b) => b.addEventListener('click', () => {
+        const note = app.querySelector('#ai-note');
+        vscode.postMessage({ type: 'hint', level: Number(b.dataset.level), note: note ? note.value : '' });
+        if (note) note.value = '';
+      }));
       app.querySelector('#hint-list').innerHTML = t.hints.slice().reverse().map((h) =>
-        `<div class="hint l${h.level}"><div class="hint-label">${esc(UI.hintLevel[h.level - 1])}</div>${h.html}</div>`).join('');
+        `<div class="hint l${h.level}"><div class="hint-label">${esc(UI.hintLevel[h.level - 1])}${h.source === 'ai' ? ` <span class="badge">${esc(UI.aiBadge)}</span>` : ''}</div>${h.html}</div>`).join('');
+      app.querySelector('#ai-note-wrap').hidden = !cls(t).ai.hint || t.status === 'passed';
+      app.querySelector('#review-wrap').hidden = !(cls(t).ai.review && t.status === 'passed');
+      app.querySelector('#review').disabled = !!t.aiPending;
     }
     if (t.kind === 'choice') {
       const fb = app.querySelector('#choice-feedback');
       if (t.choice.correct === undefined) fb.innerHTML = '';
       else fb.innerHTML = `<p class="${t.choice.correct ? 'ok' : 'bad'}">${esc(t.choice.correct ? UI.correct : UI.wrong)}</p>`
         + (t.choice.explain ? `<div class="explain">${t.choice.explain}</div>` : '');
+    }
+    renderClass(t);
+    renderExtras(t);
+    const ask = app.querySelector('#ask');
+    if (ask) {
+      ask.hidden = !cls(t).ai.concept;
+      app.querySelector('#ask-btn').disabled = !!t.aiPending;
     }
     const footer = app.querySelector('#footer');
     let f = '';
@@ -270,6 +292,96 @@
     const nx = footer.querySelector('#next');
     if (nx) nx.addEventListener('click', () => vscode.postMessage({ type: 'next' }));
   }
+
+  const REACT = { lost: 'reactionLost', done: 'reactionDone', too_fast: 'reactionTooFast', too_slow: 'reactionTooSlow' };
+  const cls = (t) => t.cls || { state: 'off', ai: {} };
+
+  // Class bar (M2): who and where, hand, reactions; announcements and the teacher's reply under it.
+  function renderClass(t) {
+    const c = cls(t);
+    const bar = app.querySelector('#classbar');
+    if (!bar) return;
+    let html;
+    if (c.state === 'off') {
+      html = `<span class="cls-state">${esc(UI.classSolo)}</span><span class="spacer"></span><button class="link" data-act="join">${esc(UI.classJoin)}</button>`;
+    } else if (c.state !== 'online') {
+      html = `<span class="cls-state warn">${esc(c.state === 'offline' ? UI.classOffline : UI.classConnecting)}</span>`;
+    } else {
+      html = `<span class="cls-state ok">${esc(fill(UI.classOnline, { room: c.room, name: c.name }))}${c.seat ? ' · ' + esc(fill(UI.classSeat, { seat: c.seat })) : ''}</span><span class="spacer"></span>`
+        + Object.keys(REACT).map((k) => `<button class="react" data-act="react" data-kind="${k}">${esc(UI[REACT[k]])}</button>`).join('')
+        + `<button class="${c.hand ? 'primary' : 'secondary'} hand" data-act="${c.hand ? 'hand-down' : 'hand-up'}">✋ ${esc(c.hand ? UI.lowerHand : UI.raiseHand)}</button>`;
+    }
+    bar.innerHTML = html;
+    app.querySelector('#banners').innerHTML = (c.announcements || []).map((a) => `<div class="banner"><b>${esc(UI.announcement)}:</b> ${esc(a)}</div>`).join('')
+      + (c.reply ? `<div class="banner reply"><b>${esc(UI.teacherReply)}:</b> ${esc(c.reply)}</div>` : '');
+  }
+
+  // AI answers outside the hint ladder and teacher hints; re-explanations sit under their section.
+  function renderExtras(t) {
+    const extras = t.extras || [];
+    const badge = (e) => (e.mode === 'teacher' ? '' : ` <span class="badge">${esc(UI.aiBadge)}</span>`);
+    const box = app.querySelector('#extras');
+    if (box) {
+      box.innerHTML = extras.filter((e) => e.mode !== 'reexplain').slice().reverse().map((e) =>
+        `<div class="extra ${e.mode}"><div class="hint-label">${esc(e.label)}${badge(e)}</div>${e.html}</div>`).join('');
+    }
+    app.querySelectorAll('.reexplain-box, .ai-pending, .ai-notice').forEach((n) => n.remove());
+    for (const e of extras) {
+      if (e.mode !== 'reexplain' || !e.sectionId) continue;
+      const div = document.createElement('div');
+      div.className = 'reexplain-box';
+      div.innerHTML = `<div class="hint-label">${esc(e.label)}${badge(e)}</div>${e.html}`;
+      afterSection(e.sectionId, div);
+    }
+    // waiting for the tutor, or why it could not answer
+    const note = (text, cls2) => {
+      const p = document.createElement('p');
+      p.className = cls2;
+      p.textContent = text;
+      return p;
+    };
+    const status = app.querySelector('#ai-status');
+    if (t.aiPending) {
+      const p = note(UI.aiThinking, 'ai-pending');
+      if (t.aiPending.startsWith('reexplain:')) afterSection(t.aiPending.slice('reexplain:'.length), p);
+      else if (t.aiPending.startsWith('hint') && status) status.appendChild(p);
+      else if (box) box.prepend(p);
+    } else if (t.aiNotice) {
+      const p = note(t.aiNotice, 'ai-notice');
+      if (status) status.appendChild(p);
+      else if (box) box.prepend(p);
+    }
+  }
+
+  function afterSection(sectionId, el) {
+    const h = [...app.querySelectorAll('h2.section')].find((x) => x.dataset.section === sectionId);
+    if (!h) return;
+    let anchor = h;
+    while (anchor.nextElementSibling && anchor.nextElementSibling.matches('.hard-note, .reexplain-box')) anchor = anchor.nextElementSibling;
+    anchor.insertAdjacentElement('afterend', el);
+  }
+
+  app.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    const act = b.dataset.act;
+    if (act === 'join') vscode.postMessage({ type: 'join' });
+    else if (act === 'hand-up') vscode.postMessage({ type: 'hand', raise: true });
+    else if (act === 'hand-down') vscode.postMessage({ type: 'hand', raise: false });
+    else if (act === 'react') {
+      vscode.postMessage({ type: 'reaction', kind: b.dataset.kind });
+      b.classList.add('sent');
+      setTimeout(() => b.classList.remove('sent'), 1500);
+    } else if (b.id === 'explain-error') vscode.postMessage({ type: 'explainError' });
+    else if (b.id === 'review') vscode.postMessage({ type: 'review' });
+    else if (b.id === 'ask-btn') {
+      const input = app.querySelector('#ask-input');
+      if (input && input.value.trim()) {
+        vscode.postMessage({ type: 'concept', question: input.value.trim() });
+        input.value = '';
+      }
+    }
+  });
 
   function wire() {
     app.querySelectorAll('.btn-check').forEach((b) => b.addEventListener('click', () => vscode.postMessage({ type: 'check' })));

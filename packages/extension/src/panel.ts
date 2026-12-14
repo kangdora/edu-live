@@ -6,7 +6,14 @@ export type FromWebview =
   | { type: 'ready' }
   | { type: 'check' }
   | { type: 'checkResult'; runId: string; results: { id: string; status: string; message?: string }[]; errors: string[]; logs: { level: string; text: string }[] }
-  | { type: 'hint'; level: 1 | 2 | 3 }
+  | { type: 'hint'; level: 1 | 2 | 3; note?: string }
+  | { type: 'join' }
+  | { type: 'leave' }
+  | { type: 'hand'; raise: boolean }
+  | { type: 'reaction'; kind: 'lost' | 'done' | 'too_fast' | 'too_slow' }
+  | { type: 'explainError' }
+  | { type: 'concept'; question: string }
+  | { type: 'review' }
   | { type: 'hard'; section: string }
   | { type: 'markDone' }
   | { type: 'choice'; selected: number[] }

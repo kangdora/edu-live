@@ -21,6 +21,21 @@ export interface ShownHint {
   level: 1 | 2 | 3;
   rule: number;
   at: number;
+  /** where the text came from (M2): the course pack's hints.yaml, the AI tutor, or the instructor */
+  source?: 'static' | 'ai';
+  /** AI hints keep their text; static hints are re-read from hints.yaml by rule */
+  text?: string;
+  followup?: string;
+}
+
+/** Other help a student got in class mode: AI answers outside the hint ladder, and instructor hints. */
+export interface Extra {
+  mode: 'reexplain' | 'concept' | 'review' | 'error' | 'teacher';
+  text: string;
+  followup?: string;
+  sectionId?: string;
+  question?: string;
+  at: number;
 }
 
 export interface ItemProgress {
@@ -36,6 +51,7 @@ export interface ItemProgress {
   hard?: Record<string, number>;
   /** checks in which each test did not pass, per test id */
   testFails?: Record<string, number>;
+  extras?: Extra[];
 }
 
 const KEY = 'eduLive.progress.v1';
