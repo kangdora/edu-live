@@ -30,3 +30,6 @@ server/.gradle/
 server/build/
 server/data/
 server/src/main/resources/static/dashboard/
+
+# deck-import working files (text taken from lecture decks)
+imports/
